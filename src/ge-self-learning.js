@@ -1,7 +1,7 @@
 (function(){
 "use strict";
 const KEY="nchu-ge-self-learning-v1";
-const SELF_LEARNING_SOURCE_URL="https://oaa.nchu.edu.tw/_run.php?file=acb7e83a6a0cd381b9ede1c597b45665e7429e6b.pdf&name=L6-02%E5%9C%8B%E7%AB%8B%E4%B8%AD%E8%88%88%E5%A4%A7%E5%AD%B8%E通識教育自主學習學分實施要點%EF%BC%881150331%EF%BC%89.pdf&work=down";
+const SELF_LEARNING_SOURCE_URL="https://oaa.nchu.edu.tw/_run.php?file=acb7e83a6a0cd381b9ede1c597b45665e7429e6b.pdf&name=L6-02%E5%9C%8B%E7%AB%8B%E4%B8%AD%E8%88%88%E5%A4%A7%E5%AD%B8%E9%80%9A%E8%AD%98%E6%95%99%E8%82%B2%E8%87%AA%E4%B8%BB%E5%AD%B8%E7%BF%92%E5%AD%B8%E5%88%86%E5%AF%A6%E6%96%BD%E8%A6%81%E9%BB%9E%EF%BC%881150331%EF%BC%89.pdf&work=down";
 const SELF_LEARNING_OVERVIEW_URL="https://oaa.nchu.edu.tw/zh-tw/unit-page-p.299/page-detail.1481";
 const MICRO_SOURCE_URL="https://oaa.nchu.edu.tw/upfile/file/c9c2d0722771698fbd6938c60769ddaecf81b6b0.pdf";
 const methods=[
@@ -25,7 +25,12 @@ const defaults={
 function n(v,max){return Math.max(0,Math.min(max,Number(v)||0))}
 function get(id){
  const saved=state[id]||{},merged={...defaults[id],...saved};
- if(id==="cross"&&saved.huisunSessions===undefined&&saved.huisun!==undefined)merged.huisunSessions=n(saved.huisun,100000);
+ if(id==="cross"&&saved.huisunSessions===undefined&&saved.huisun!==undefined&&!saved.legacyHuisunReview){
+  merged.legacyHuisunReview=true;
+  const warning="舊版惠蓀欄位原值 "+saved.huisun+"；舊欄未區分點數與場次，請重新核對後填入新欄位。";
+  merged.note=[merged.note,warning].filter(Boolean).join("\n");
+  state[id]=merged;
+ }
  return merged;
 }
 function save(id,patch){state[id]={...get(id),...patch};localStorage.setItem(KEY,JSON.stringify(state));renderSummary();renderCardStatus(id)}
