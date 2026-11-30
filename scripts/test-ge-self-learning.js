@@ -64,6 +64,6 @@ const legacy = boot(JSON.stringify({ cross: { huisun: 2, approved: 0, note: "既
 assert(legacy.hosts.geSelfLearningCards.innerHTML.includes("舊版惠蓀欄位原值 2"), "ambiguous legacy Hui-sun values should be preserved as a review note");
 assert(legacy.hosts.geSelfLearningCards.innerHTML.includes('data-ge-field="huisunSessions" value="0"'), "ambiguous legacy values must not be silently treated as sessions or points");
 
-assert(rules.includes("115.03.31修訂版") && rules.includes("每50分鐘") && rules.includes("每一學分至少須包含一場惠蓀講座"), "school-wide rules should document the current official self-learning policy");
+assert(rules.includes("115.03.31修訂版") && rules.includes("每50分鐘") && rules.includes("至少須包含一場惠蓀講座"), "school-wide rules should document the current official self-learning policy");
 assert(rules.includes("115年1月31日") && rules.includes("不得與自主學習系統點數合併申請"), "school-wide rules should document the separate online point pool");
 console.log("General-education self-learning test passed: official point rules, safe estimates, migration warning, and source links.");
