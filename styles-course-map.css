@@ -131,3 +131,19 @@
 .ge-transfer-details h5{margin:10px 0 5px;font-size:10px;color:#41584b}
 .ge-transfer-details .guidance-list{margin:0;padding-left:18px}
 .ge-transfer-details .guidance-list li{font-size:10px;line-height:1.65;margin:3px 0}
+
+
+/* v2.6.3：桌面自主學習卡片密度與可讀性 */
+.ge-self-cards{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.ge-self-card{min-width:0}
+.ge-self-card summary{align-items:flex-start}
+.ge-self-title b{font-size:14px}
+.ge-self-title small{font-size:11px;line-height:1.45}
+.ge-self-approved{max-width:132px;white-space:normal;text-align:center;line-height:1.45}
+.ge-self-content>p{font-size:12px}
+.ge-self-how{font-size:11px;line-height:1.7}
+.ge-self-fields label{font-size:11px}
+.ge-self-fields input:not([type=checkbox]),.ge-self-fields select,.ge-self-fields textarea{font-size:12px}
+.ge-self-calc span{font-size:10px}
+@media(max-width:1199px) and (min-width:751px){.ge-self-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:750px){.ge-self-cards{grid-template-columns:1fr}}
