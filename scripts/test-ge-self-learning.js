@@ -65,5 +65,5 @@ assert(legacy.hosts.geSelfLearningCards.innerHTML.includes("舊版惠蓀欄位�
 assert(legacy.hosts.geSelfLearningCards.innerHTML.includes('data-ge-field="huisunSessions" value="0"'), "ambiguous legacy values must not be silently treated as sessions or points");
 
 assert(rules.includes("115.03.31修訂版") && rules.includes("每50分鐘") && rules.includes("至少須包含一場惠蓀講座"), "school-wide rules should document the current official self-learning policy");
-assert(rules.includes("115年1月31日") && rules.includes("不得與自主學習系統點數合併申請"), "school-wide rules should document the separate online point pool");
+assert(rules.includes("115年1月31日") && rules.includes("取消興通識online合併自主學習系統點數的申請"), "school-wide rules should document the separate online point pool");
 console.log("General-education self-learning test passed: official point rules, safe estimates, migration warning, and source links.");
