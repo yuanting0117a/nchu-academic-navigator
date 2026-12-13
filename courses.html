@@ -83,11 +83,55 @@ label.f input,label.f select{width:100%;min-height:48px;margin-top:4px;border:1.
 @media(prefers-color-scheme:dark){.btn{color:#07130c}}
 footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.92rem}
 footer li{margin:5px 0}
+/* matching */
+.match-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+@media(min-width:900px){.match-grid{grid-template-columns:1.25fr 1fr 1fr;align-items:start}}
+.match-panel h3{margin:0 0 6px;font-size:1.08rem}
+.match-panel h4{margin:16px 0 6px;font-size:1rem}
+.hint2{color:var(--muted);font-size:.92rem;margin:0 0 10px}
+.mrow{border-top:1px solid var(--line);padding:10px 0}
+.mrow:first-of-type{border-top:0}
+.mrow .top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.mrow .name{font-weight:800}
+.mrow .pct{margin-left:auto;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
+.mrow .meta{color:var(--muted);font-size:.9rem;margin:2px 0 0}
+.mrow .miss{font-size:.92rem;margin:3px 0 0}
+.mrow details{margin-top:4px}
+.mrow details summary{cursor:pointer;color:var(--green);font-weight:600;min-height:36px;display:flex;align-items:center}
+.pick-path{min-height:40px;border:1.5px solid var(--green);background:var(--surface);color:var(--green);border-radius:99px;padding:4px 14px;font-weight:700;cursor:pointer;margin-top:6px}
+.pick-path[aria-pressed="true"]{background:var(--green);color:#fff}
+@media(prefers-color-scheme:dark){.pick-path[aria-pressed="true"]{color:#07130c}}
+.type-tag{display:inline-block;background:var(--chip);border-radius:99px;padding:1px 9px;font-size:.78rem;font-weight:700}
+.done-tag{color:var(--green);font-weight:800}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{flex:1 1 160px;min-height:52px;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:13px;font-weight:800;cursor:pointer;padding:6px 10px}
+.seg button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.seg button#modeFuture[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#fff}
+@media(prefers-color-scheme:dark){.seg button[aria-pressed="true"]{color:#07130c}.seg button#modeFuture[aria-pressed="true"]{color:#1c1602}}
+.mode-note{margin:0 0 4px;font-weight:700}
+body.future-mode .course input{accent-color:var(--gold)}
+.tag.now{background:var(--green);color:#fff;font-weight:800}
+.tag.future{background:var(--gold);color:#fff;font-weight:800}
+@media(prefers-color-scheme:dark){.tag.now{color:#07130c}.tag.future{color:#1c1602}}
+.tag.useful{background:var(--green2);color:#fff;font-weight:800}
+.tag.useless{background:transparent;border:1.5px dashed var(--bad);color:var(--bad);font-weight:800}
+.course.useless{opacity:.78;border-style:dashed}
+.course.useful{border-color:var(--green2)}
+.rec{display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--line);padding:9px 0}
+.rec .grow{flex:1;min-width:0}
+.rec .nm{font-weight:700}
+.rec .why{color:var(--muted);font-size:.88rem}
+.add-future{min-height:44px;flex:0 0 auto;border:1.5px solid var(--gold);background:var(--surface);color:var(--gold);border-radius:99px;padding:4px 13px;font-weight:800;cursor:pointer}
+.target-sel{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:11px;padding:0 11px;background:var(--surface);color:var(--ink);margin-top:4px}
+.miss-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.miss-chips button{min-height:42px;border:1.5px solid var(--gold);background:var(--surface);color:var(--ink);border-radius:99px;padding:4px 12px;cursor:pointer;font-weight:600}
+.change-row{border-top:1px solid var(--line);padding:8px 0;font-size:.95rem}
+.change-row .up{color:var(--green);font-weight:800}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style></head><body>
 <header>
 <h1>勾你修過的課，算畢業名稱</h1>
-<p class="lead">中興電機課程地圖。一門課只出現一次，勾一次就好：它能算進哪些類別、模組、學程，標籤上都寫好了，系統自動累積。打開時全部空白，沒有預先勾任何課。</p>
+<p class="lead">中興電機課程地圖。一門課只出現一次，勾一次就好，系統自動配對：你目前的課符合哪條路徑、未來補什麼會湊滿哪些、選定一條後哪些課有用哪些沒用。打開時全部空白，沒有預先勾任何課。</p>
 </header>
 <main class="wrap">
 <div class="mini" aria-live="polite">
@@ -109,9 +153,43 @@ footer li{margin:5px 0}
 <div class="verdict" id="verdict" aria-live="polite"></div>
 </section>
 
+
+<section id="match" aria-label="配對結果">
+<h2>配對：符合哪條、未來補什麼、選哪條</h2>
+<p class="sub">先在下方勾課，這裡即時配對全部路徑：畢業基本條件、五大學程、電機 5 模組、外系 93 模組、跨域專長 37、學分學程 39、院學士、校學士。完成判定以學分／門數試算，必修與多選規則以官方清單為準。</p>
+<div class="match-grid">
+<div class="panel match-panel">
+<h3>1. 目前選課符合哪條</h3>
+<p class="hint2" id="matchEmpty">還沒勾課，所以還配對不出路徑。先到下方勾你已修／目前選的課，這裡會依完成 % 排序，告訴你最接近哪幾條、還差多少。</p>
+<button class="btn" id="goPick" type="button" style="margin-bottom:10px">去勾已修／目前課程 ↓</button>
+<div id="matchList"></div>
+<button class="more" id="matchMore" hidden></button>
+</div>
+<div class="panel match-panel">
+<h3>2. 未來想修，試算會變成哪些</h3>
+<p class="hint2" id="futureSummary">還沒加入未來課程。用下方「未來想修」模式勾假設要修的課，這裡會顯示哪些路徑變成完成、哪些更接近（% 變化）。未來課不算進目前進度。</p>
+<div id="futureChanges"></div>
+<h4>下一步最有用的課（推薦）</h4>
+<p class="hint2">同時推進最多條接近完成的路徑、或補齊缺口的課排前面。點「＋未來」直接加入試算。</p>
+<div id="recList"></div>
+<button class="btn" id="goFuture" type="button" style="margin-top:12px">切到「未來想修」去勾課 ↓</button>
+</div>
+<div class="panel match-panel">
+<h3>3. 選一條目標，看有用／沒用</h3>
+<label class="f">目標路徑<select class="target-sel" id="targetSel"><option value="">尚未選目標（可先看左邊配對，再按「選這條」）</option></select></label>
+<div id="targetInfo"></div>
+</div>
+</div>
+</section>
+
 <h2 id="pick">勾課程</h2>
 <p class="sub">搜尋課名，或搜模組／學程名稱找它的課。篩選切換本系、通識、外系。同一門課可以同時計入多個類別（例如資料結構同時算專業選修、資訊學程、資工跨域專長），但總學分只算一次。通識「格子」是自己選課的空位，和實際通識課擇一勾就好，不要重複勾。</p>
 <div class="controls">
+<div class="seg" role="group" aria-label="勾選模式">
+<button type="button" id="modeNow" aria-pressed="true">勾「已修／目前選課」</button>
+<button type="button" id="modeFuture" aria-pressed="false">勾「未來想修」（試算）</button>
+</div>
+<p class="mode-note" id="modeNote">現在勾的是已修／目前選課，會算進目前進度與配對。</p>
 <input class="search" id="q" type="search" placeholder="搜尋：計算機概論、資料結構、半導體、行銷…" aria-label="搜尋課程">
 <div class="chips" role="group" aria-label="篩選">
 <button class="chip" data-filter="all" aria-pressed="true">全部</button>
@@ -119,6 +197,7 @@ footer li{margin:5px 0}
 <button class="chip" data-filter="ge" aria-pressed="false">通識</button>
 <button class="chip" data-filter="ext" aria-pressed="false">外系</button>
 <button class="chip" data-filter="picked" aria-pressed="false">我已勾</button>
+<button class="chip" data-filter="useful" id="filterUseful" aria-pressed="false" hidden>只看目標有用</button>
 <button class="chip clear" id="clearAll">全部清除</button>
 </div>
 <p class="count" id="count"></p>
@@ -126,9 +205,12 @@ footer li{margin:5px 0}
 <div class="list" id="list"></div>
 <button class="more" id="more" hidden></button>
 
-<h2>我已勾的課</h2>
-<p class="sub" id="pickedEmpty">還沒勾任何課。從上面勾，或搜尋課名。</p>
+<h2>我已勾的課（已修／目前）</h2>
+<p class="sub" id="pickedEmpty">還沒勾任何課。從上面勾，或搜尋課名。點標籤可取消。</p>
 <div class="picked" id="picked"></div>
+<h2>未來想修（試算）</h2>
+<p class="sub" id="plannedEmpty">還沒加入未來課程。切到「未來想修」模式勾假設課程，或點上方推薦的「＋未來」。這些不算進目前進度，只用來試算。</p>
+<div class="picked" id="planned"></div>
 
 <div class="panel">
 <details>
@@ -143,7 +225,7 @@ footer li{margin:5px 0}
 </div>
 
 <h2 id="progress">進度：每個名稱還差多少</h2>
-<p class="sub">勾課之後這裡自動更新：已勾學分／目標、還差多少、完成幾 %。點開分類看全部，進度高的排前面。模組與跨域專長的層級、多選與必修規則以官方清單為準（每列附官方連結）。</p>
+<p class="sub">這裡是目前已勾（不含未來試算）的進度：已勾學分／目標、還差多少、完成幾 %。未來試算的變化看上方配對第 2 區。點開分類看全部，進度高的排前面。模組與跨域專長的層級、多選與必修規則以官方清單為準（每列附官方連結）。</p>
 <div id="cats"></div>
 
 <h2>畢業名稱怎麼來的</h2>
@@ -214,20 +296,30 @@ function calc(checked){
     var complete=cr>=g[2]&&(g[0]!=='mod'||n>=g[3]);
     return {type:g[0],name:g[1],target:g[2],needN:g[3],url:g[4],college:g[5],note:g[6],cr:cr,n:n,complete:complete};
   });
+  function uniqueGroupCr(groupIdxs){
+    var want={};groupIdxs.forEach(function(gi){want[gi]=1;});
+    var cr=0;
+    checked.forEach(function(i){
+      var hit=null;
+      DATA.courses[i][6].forEach(function(m){if(want[m[0]]&&hit==null)hit=m[1];});
+      if(hit!=null)cr+=hit;
+    });
+    return cr;
+  }
   var colleges=DATA.colleges.map(function(cd){
     var reqCr=gCr[cd.g]||0;
     var themeCr=0,themeDetail=[];
-    var themeSet={};
+    var themeSet={},themeGroups=[];
     cd.themes.forEach(function(th){
-      var cr=0;
-      th[1].forEach(function(gi){themeSet[gi]=1;cr+=gCr[gi]||0;});
-      themeDetail.push([th[0],cr]);
-      themeCr+=cr;
+      th[1].forEach(function(gi){themeSet[gi]=1;themeGroups.push(gi);});
+      themeDetail.push([th[0],uniqueGroupCr(th[1])]);
     });
-    var otherCr=0;
+    themeCr=uniqueGroupCr(themeGroups);
+    var otherGroups=[];
     DATA.groups.forEach(function(g,gi){
-      if(g[0]==='mod'&&g[5]===cd.name&&!themeSet[gi])otherCr+=gCr[gi]||0;
+      if(g[0]==='mod'&&g[5]===cd.name&&!themeSet[gi])otherGroups.push(gi);
     });
+    var otherCr=uniqueGroupCr(otherGroups);
     var total;
     if(cd.reqTarget||cd.modTarget){
       total=Math.min(reqCr,cd.reqTarget||reqCr)+Math.min(themeCr,cd.modTarget||themeCr)+Math.min(otherCr,cd.slotTarget||0);
@@ -257,9 +349,165 @@ function calc(checked){
   progs.forEach(function(p){if(!best||p.comp>best.comp)best=p;});
   return {sums:sums,progs:progs,eemods:eemods,groups:groups,colleges:colleges,uni:uni,names:names,best:best};
 }
+
+/* ---- 配對：統一路徑定義（畢業基本條件／五大學程／模組／跨域／學分學程／院學士／校學士） ---- */
+var GROUP_MEMBERS=DATA.groups.map(function(){return [];});
+var GROUP_MEMBER_CR=DATA.groups.map(function(){return {};});
+DATA.courses.forEach(function(c,i){c[6].forEach(function(m){GROUP_MEMBERS[m[0]].push(i);GROUP_MEMBER_CR[m[0]][i]=m[1];});});
+function uniqIdx(a){var seen={},out=[];a.forEach(function(i){if(i!=null&&!seen[i]){seen[i]=1;out.push(i);}});return out;}
+var PATH_DEFS=[];
+(function(){
+  PATH_DEFS.push({id:'basic',kind:'basic',type:'畢業基本條件',name:'電機學士基本條件（128 學分）',weight:3,useful:null});
+  DATA.progs.forEach(function(pg,pi){
+    var useful=[];
+    DATA.progs.forEach(function(o){useful=useful.concat(o[2],o[3]);});
+    PATH_DEFS.push({id:'prog:'+pi,kind:'prog',ref:pi,type:'五大學程',name:pg[0],weight:6,useful:new Set(uniqIdx(useful))});
+  });
+  DATA.eemods.forEach(function(m,mi){
+    var useful=[];m[1].forEach(function(slot){useful=useful.concat(slot);});
+    PATH_DEFS.push({id:'eemod:'+mi,kind:'eemod',ref:mi,type:'電機領域模組',name:'電機・'+m[0]+'模組',weight:4,useful:new Set(uniqIdx(useful))});
+  });
+  var typeName={mod:'外系領域模組',cross:'跨域專長',credit:'學分學程'};
+  var typeWeight={mod:2,cross:3,credit:3};
+  DATA.groups.forEach(function(g,gi){
+    if(!typeName[g[0]])return;
+    PATH_DEFS.push({id:'group:'+gi,kind:'group',ref:gi,type:typeName[g[0]],name:g[1],weight:typeWeight[g[0]],useful:new Set(GROUP_MEMBERS[gi])});
+  });
+  DATA.colleges.forEach(function(cd,ci){
+    var useful=GROUP_MEMBERS[cd.g].slice();
+    cd.themes.forEach(function(th){th[1].forEach(function(gi){useful=useful.concat(GROUP_MEMBERS[gi]);});});
+    DATA.groups.forEach(function(g,gi){if(g[0]==='mod'&&g[5]===cd.name)useful=useful.concat(GROUP_MEMBERS[gi]);});
+    PATH_DEFS.push({id:'college:'+ci,kind:'college',ref:ci,type:'院學士',name:cd.name+'院學士',weight:1,useful:new Set(uniqIdx(useful))});
+  });
+  var uniUseful=[];
+  DATA.groups.forEach(function(g,gi){if(g[0]==='mod')uniUseful=uniUseful.concat(GROUP_MEMBERS[gi]);});
+  DATA.eemods.forEach(function(m){m[1].forEach(function(slot){uniUseful=uniUseful.concat(slot);});});
+  PATH_DEFS.push({id:'uni',kind:'uni',type:'校學士',name:'校學士（自定主題）',weight:0.5,useful:new Set(uniqIdx(uniUseful))});
+})();
+var COURSE_PATHS=DATA.courses.map(function(){return [];});
+PATH_DEFS.forEach(function(d,di){if(d.useful)d.useful.forEach(function(i){if(COURSE_PATHS[i])COURSE_PATHS[i].push(di);});});
+function pathUseful(def,i){
+  if(def.kind==='basic')return !!DATA.courses[i]&&!(DATA.courses[i][2]&64);
+  return def.useful.has(i);
+}
+function computePaths(r,set){
+  var s=r.sums;
+  return PATH_DEFS.map(function(def){
+    var out={def:def,id:def.id,pct:0,complete:false,gotText:'',missText:'',missingCourses:[],cr:0,n:0,target:0};
+    if(def.kind==='basic'){
+      var parts=[Math.min(1,s.total/128),Math.min(1,s.req/55),Math.min(1,s.ge/28),Math.min(1,s.prof/27),Math.min(1,s.proj/4),
+        r.progs.some(function(p){return p.complete;})?1:(r.best?r.best.comp/r.best.compT:0)];
+      out.pct=Math.round(parts.reduce(function(a,b){return a+b;},0)/parts.length*100);
+      out.complete=s.total>=128&&s.req>=55&&s.ge>=28&&s.prof>=27&&s.proj>=4&&r.progs.some(function(p){return p.complete;});
+      out.cr=s.total;out.target=128;
+      out.gotText='總學分 '+s.total+'/128・系必修 '+s.req+'/55・通識 '+s.ge+'/28・專業選修 '+s.prof+'/27・專題 '+s.proj+'/4';
+      var gaps=[];
+      if(s.req<55)gaps.push('系必修差 '+(55-s.req)+' 學分');
+      if(s.ge<28)gaps.push('通識差 '+(28-s.ge)+' 學分');
+      if(s.prof<27)gaps.push('專業選修差 '+(27-s.prof)+' 學分');
+      if(s.proj<4)gaps.push('畢業專題差 '+(4-s.proj)+' 學分');
+      if(!r.progs.some(function(p){return p.complete;}))gaps.push('五大學程尚未完成任一個');
+      if(s.total<128)gaps.push('總學分差 '+(128-s.total)+'（外系課也可補）');
+      out.missText=out.complete?'學分面已齊，再確認申請與官方審核。':'還差：'+gaps.join('；');
+      out.missingCourses=DATA.courses.map(function(c,i){return i;}).filter(function(i){
+        var c=DATA.courses[i];return !set.has(i)&&(((c[2]&1)&&s.req<55)||((c[2]&8)&&s.proj<4));});
+    }else if(def.kind==='prog'){
+      var p=r.progs[def.ref];
+      out.pct=Math.round(p.comp/p.compT*100);out.complete=p.complete;out.cr=p.comp;out.target=p.compT;
+      out.gotText='完成 '+p.comp+'/'+p.compT+' 項・核心 '+p.coreOn.length+'/'+p.need+' 門';
+      var miss=[];
+      if(p.coreOn.length<p.need)miss.push('核心再 '+(p.need-p.coreOn.length)+' 門');
+      if(!p.labOn.length)miss.push('相關實驗 1 門');
+      if(p.otherMissing.length)miss.push('其他學程核心各 1 門（缺 '+p.otherMissing.join('、')+'）');
+      if(!p.extraLab)miss.push('其他學程實驗 1 門');
+      out.missText=p.complete?'已完成這個學程。':'還差：'+miss.join('；');
+      var mc=[];
+      if(p.coreOn.length<p.need)mc=mc.concat(p.core.filter(function(i){return !set.has(i);}));
+      if(!p.labOn.length)mc=mc.concat(p.labs.filter(function(i){return !set.has(i);}));
+      DATA.progs.forEach(function(o){
+        if(o[0]===p.name)return;
+        if(!o[2].some(function(i){return set.has(i);}))mc=mc.concat(o[2]);
+        if(!p.extraLab)mc=mc.concat(o[3]);
+      });
+      out.missingCourses=uniqIdx(mc).filter(function(i){return !set.has(i);});
+    }else if(def.kind==='eemod'){
+      var m=r.eemods[def.ref];
+      out.pct=Math.round(Math.min(m.got/5,m.cr/13)*100);out.complete=m.complete;out.cr=m.cr;out.n=m.got;out.target=13;
+      out.gotText=m.cr+'/13 學分・'+m.got+'/5 門';
+      out.missText=m.complete?'已完成這個模組。':'還差 '+(5-m.got)+' 門、'+Math.max(0,13-m.cr)+' 學分（每格擇一門）';
+      var emc=[];
+      m.slots.forEach(function(slot){if(!slot.some(function(i){return set.has(i);}))emc=emc.concat(slot);});
+      out.missingCourses=uniqIdx(emc);
+    }else if(def.kind==='group'){
+      var g=r.groups[def.ref];
+      out.pct=g.type==='mod'?Math.round(Math.min(g.cr/g.target,g.needN?g.n/g.needN:1)*100):Math.round(Math.min(1,g.cr/g.target)*100);
+      out.complete=g.complete;out.cr=g.cr;out.n=g.n;out.target=g.target;
+      out.gotText=g.cr+'/'+g.target+' 學分・已勾 '+g.n+' 門'+(g.type==='mod'?'（認證需 '+g.needN+' 門）':'');
+      out.missText=g.complete?'已達學分／門數門檻（必修與多選規則以官方為準）。':
+        '還差 '+Math.max(0,g.target-g.cr)+' 學分'+(g.type==='mod'&&g.n<g.needN?'、'+(g.needN-g.n)+' 門':'');
+      out.missingCourses=GROUP_MEMBERS[def.ref].filter(function(i){return !set.has(i);});
+    }else if(def.kind==='college'){
+      var c=r.colleges[def.ref];
+      out.pct=Math.round(Math.min(1,c.total/c.target)*100);out.complete=c.complete;out.cr=c.total;out.target=c.target;
+      out.gotText=c.total+'/'+c.target+' 學分';
+      var cm=[];
+      if(c.reqTarget&&c.reqCr<c.reqTarget)cm.push('指定必修差 '+(c.reqTarget-c.reqCr));
+      if(c.modTarget&&c.themeCr<c.modTarget)cm.push('主題模組差 '+(c.modTarget-c.themeCr));
+      if(c.slotTarget&&Math.min(c.otherCr,c.slotTarget)<c.slotTarget)cm.push('其他選修差 '+(c.slotTarget-Math.min(c.otherCr,c.slotTarget)));
+      if(!c.reqTarget&&!c.modTarget)cm.push('指定課程需查官方，先以該學院模組課試算');
+      out.missText=c.complete?'已達試算門檻（正式規定以官方為準）。':'還差：'+(cm.join('；')||Math.max(0,c.target-c.total)+' 學分');
+      out.missingCourses=Array.from(def.useful).filter(function(i){return !set.has(i);}).slice(0,60);
+    }else if(def.kind==='uni'){
+      var u=r.uni;
+      out.pct=Math.round((Math.min(1,u.blocks/4)+Math.min(1,u.colleges/4)+Math.min(1,u.cr/48))/3*100);
+      out.complete=u.complete;out.cr=u.cr;out.target=48;
+      out.gotText='已完成模組 '+u.blocks+'/4 個・'+u.colleges+'/4 學院・'+u.cr+'/48 學分';
+      out.missText=u.complete?'模組積木已齊（另須通識、總學分 128 與計畫書審查）。':
+        '還差：完成模組 '+(4-u.blocks)+' 個、學院 '+(4-u.colleges)+' 個、'+Math.max(0,48-u.cr)+' 學分（先完成任一領域模組才開始累積）';
+      out.missingCourses=[];
+    }
+    if(out.complete)out.pct=100;
+    return out;
+  });
+}
+function recommendCourses(checked,planned,paths,targetId,limit){
+  var s=null;
+  paths.forEach(function(p){if(p.id==='basic')s=p;});
+  var scored=[];
+  for(var i=0;i<DATA.courses.length;i++){
+    if(checked.has(i)||planned.has(i))continue;
+    var c=DATA.courses[i];
+    if(c[2]&64||c[2]&128)continue;
+    var score=0,reasons=[];
+    if(c[2]&1)score+=8;else if(c[2]&8)score+=6;else if(c[2]&4)score+=3;else if(c[2]&2)score+=2;
+    (COURSE_PATHS[i]||[]).forEach(function(di){
+      var p=paths[di],def=p.def;
+      if(p.complete)return;
+      var w=def.weight*(0.4+p.pct/100);
+      if(p.pct>=75)w+=6;
+      if(p.pct>=90)w+=6;
+      if(def.kind==='group'){
+        var mcr=GROUP_MEMBER_CR[def.ref][i]||0;
+        if(p.cr+mcr>=p.target&&(DATA.groups[def.ref][0]!=='mod'||p.n+1>=DATA.groups[def.ref][3]))w+=14;
+      }
+      if(def.id===targetId)w+=25;
+      score+=w;
+      reasons.push([w,def.type+'・'+def.name]);
+    });
+    if(targetId==='basic'&&!(c[2]&64))score+=10;
+    if(score<=0)continue;
+    reasons.sort(function(a,b){return b[0]-a[0];});
+    scored.push({i:i,score:score,paths:(COURSE_PATHS[i]||[]).length,
+      why:reasons.slice(0,3).map(function(x){return x[1];}).join('、')});
+  }
+  scored.sort(function(a,b){return b.score-a.score||a.i-b.i;});
+  return scored.slice(0,limit||6);
+}
+
 if(typeof document!=='undefined'){(function(){
-  var checked=new Set();
+  var checked=new Set(),planned=new Set();
   var filter='all',query='',limit=100;
+  var editMode='now',targetId=null,showAllMatches=false,curPaths=null,targetPath=null;
   var listEl=document.getElementById('list'),countEl=document.getElementById('count'),moreEl=document.getElementById('more');
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
   function pct(v,t){return t?Math.min(100,Math.round(v/t*100)):0;}
@@ -269,6 +517,7 @@ if(typeof document!=='undefined'){(function(){
     if(filter==='ge'&&!(c[2]&2))return false;
     if(filter==='ext'&&!(c[2]&32))return false;
     if(filter==='picked'&&!checked.has(i))return false;
+    if(filter==='useful'&&(!targetPath||!pathUseful(targetPath.def,i)))return false;
     if(query){
       var hay=c[0]+' '+c[3]+' '+c[4]+' '+c[5].join(' ');
       if(hay.toLowerCase().indexOf(query)<0)return false;
@@ -278,10 +527,11 @@ if(typeof document!=='undefined'){(function(){
   function card(i){
     var c=DATA.courses[i];
     var lab=el('label','course');
-    var inp=document.createElement('input');inp.type='checkbox';inp.checked=checked.has(i);
+    var inp=document.createElement('input');inp.type='checkbox';inp.checked=checked.has(i)||planned.has(i);
     inp.setAttribute('aria-label','勾選 '+c[0]);
     inp.addEventListener('change',function(){
-      if(inp.checked)checked.add(i);else checked.delete(i);
+      if(inp.checked){(editMode==='future'?planned:checked).add(i);}
+      else{checked.delete(i);planned.delete(i);}
       update();
     });
     lab.appendChild(inp);
@@ -289,6 +539,14 @@ if(typeof document!=='undefined'){(function(){
     box.appendChild(el('span','nm',c[0]));
     box.appendChild(el('span','mt',c[1]+' 學分'+(c[4]?'・'+c[4]:'')));
     var tags=el('span','tags');
+    if(checked.has(i))tags.appendChild(el('span','tag now','已修／目前'));
+    if(planned.has(i))tags.appendChild(el('span','tag future','未來想修'));
+    if(targetPath){
+      var useful=pathUseful(targetPath.def,i);
+      lab.classList.add(useful?'useful':'useless');
+      tags.appendChild(el('span','tag '+(useful?'useful':'useless'),
+        useful?'✓ 有用・計入這條':(checked.has(i)?'⚠ 已勾但不計入這條':planned.has(i)?'⚠ 未來課但不計入這條':'✕ 沒用・不計入這條')));
+    }
     tags.appendChild(el('span','tag main',c[3]));
     var show=c[5].slice(0,6);
     show.forEach(function(t){tags.appendChild(el('span','tag',t));});
@@ -301,8 +559,17 @@ if(typeof document!=='undefined'){(function(){
     listEl.innerHTML='';
     var hits=[];
     for(var i=0;i<DATA.courses.length;i++)if(match(i))hits.push(i);
-    var names={all:'全部課程',ee:'本系課程',ge:'通識課程',ext:'外系課程',picked:'我已勾的課'};
-    countEl.textContent=names[filter]+'共 '+hits.length+' 門'+(query?'（搜尋「'+query+'」）':'')+'，每門只列一次。';
+    if(targetPath){
+      hits.sort(function(a,b){
+        var ua=pathUseful(targetPath.def,a)?0:1,ub=pathUseful(targetPath.def,b)?0:1;
+        if(ua!==ub)return ua-ub;
+        function rank(i,u){return u===0?(checked.has(i)?2:planned.has(i)?1:0):(checked.has(i)?0:planned.has(i)?1:2);}
+        return rank(a,ua)-rank(b,ub)||a-b;
+      });
+    }
+    var names={all:'全部課程',ee:'本系課程',ge:'通識課程',ext:'外系課程',picked:'我已勾的課',useful:'目標路徑有用課程'};
+    countEl.textContent=names[filter]+'共 '+hits.length+' 門'+(query?'（搜尋「'+query+'」）':'')+'，每門只列一次。'
+      +(targetPath?'已選目標「'+targetPath.def.name+'」：有用排前面，沒用標 ✕。':'');
     if(!hits.length){
       var e=el('div','empty',filter==='picked'?'還沒勾任何課。':'找不到符合的課，換個關鍵字，或用下方手動加。');
       e.style.gridColumn='1/-1';listEl.appendChild(e);
@@ -325,7 +592,7 @@ if(typeof document!=='undefined'){(function(){
     });
   });
   document.getElementById('clearAll').addEventListener('click',function(){
-    checked.clear();update();
+    checked.clear();planned.clear();update();
   });
   document.getElementById('addForm').addEventListener('submit',function(e){
     e.preventDefault();
@@ -336,7 +603,7 @@ if(typeof document!=='undefined'){(function(){
     var flags={ext:32,prof:4|16,ge:2,req:1|16}[kind];
     var label={ext:'外系選修',prof:'專業選修',ge:'通識',req:'系必修'}[kind];
     DATA.courses.push([name,cr,flags,label,'手動加入',[],[]]);
-    checked.add(DATA.courses.length-1);
+    (editMode==='future'?planned:checked).add(DATA.courses.length-1);
     document.getElementById('aName').value='';
     update();
   });
@@ -401,12 +668,182 @@ if(typeof document!=='undefined'){(function(){
   var colRows=makeCat('院學士與校學士','雙主修形式，同一時間擇一',false);
   var colUp=DATA.colleges.map(function(cd){return makeRow(colRows,cd.name+'院學士',cd.url,cd.note,false);});
   var uniUp=makeRow(colRows,'校學士（自定主題）','https://uibp.nchu.edu.tw/index.php','至少 4 個不同學院的領域模組／學分學程、合計至少 48 學分；另須先修 2 學分外系課、計畫書審查，總學分達 128。此列自動計算已完成的領域模組，學分學程積木請自行確認學院歸屬。',true);
+
+  /* ---- 配對面板 ---- */
+  var targetSel=document.getElementById('targetSel');
+  (function(){
+    var group=null,lastType='';
+    PATH_DEFS.forEach(function(d){
+      if(d.type!==lastType){group=document.createElement('optgroup');group.label=d.type;targetSel.appendChild(group);lastType=d.type;}
+      var o=document.createElement('option');o.value=d.id;o.textContent=d.name;group.appendChild(o);
+    });
+  })();
+  function scrollToPick(){document.getElementById('pick').scrollIntoView();}
+  function setFilter(f){
+    filter=f;limit=100;
+    document.querySelectorAll('[data-filter]').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.filter===f?'true':'false');});
+  }
+  function setMode(m){
+    editMode=m;
+    document.getElementById('modeNow').setAttribute('aria-pressed',m==='now'?'true':'false');
+    document.getElementById('modeFuture').setAttribute('aria-pressed',m==='future'?'true':'false');
+    document.body.classList.toggle('future-mode',m==='future');
+    document.getElementById('modeNote').textContent=m==='future'
+      ?'現在勾的是未來想修（試算）：不會算進目前進度，只看配對會怎麼變。取消勾選會把課移除。'
+      :'現在勾的是已修／目前選課，會算進目前進度與配對。取消勾選會把課移除。';
+  }
+  document.getElementById('modeNow').addEventListener('click',function(){setMode('now');});
+  document.getElementById('modeFuture').addEventListener('click',function(){setMode('future');});
+  document.getElementById('goFuture').addEventListener('click',function(){setMode('future');scrollToPick();});
+  document.getElementById('goPick').addEventListener('click',function(){setMode('now');scrollToPick();});
+  document.getElementById('matchMore').addEventListener('click',function(){showAllMatches=!showAllMatches;update();});
+  targetSel.addEventListener('change',function(){
+    targetId=targetSel.value||null;
+    if(!targetId&&filter==='useful')setFilter('all');
+    update();
+  });
+  function matchRow(pth){
+    var row=el('div','mrow');
+    var top=el('div','top');
+    top.appendChild(el('span','type-tag',pth.def.type));
+    top.appendChild(el('span','name',pth.def.name));
+    if(pth.complete)top.appendChild(el('span','done-tag','✓ 已符合'));
+    top.appendChild(el('span','pct',pth.pct+'%'));
+    row.appendChild(top);
+    var bar=el('div','bar');var fill=el('i');fill.style.width=pth.pct+'%';bar.appendChild(fill);row.appendChild(bar);
+    row.appendChild(el('p','meta',pth.gotText));
+    row.appendChild(el('p','miss',pth.missText));
+    var miss=pth.missingCourses.filter(function(i){return !checked.has(i);});
+    if(miss.length&&!pth.complete){
+      var d=el('details');d.appendChild(el('summary',null,'看還缺哪些課（'+miss.length+' 門可選）'));
+      var ul=el('ul','mini-list');
+      miss.slice(0,15).forEach(function(i){ul.appendChild(el('li',null,'○ '+DATA.courses[i][0]+'（'+DATA.courses[i][1]+' 學分）'+(planned.has(i)?'・已加入未來':'')));});
+      if(miss.length>15)ul.appendChild(el('li',null,'…還有 '+(miss.length-15)+' 門，選這條後在課程清單看「有用」標籤'));
+      d.appendChild(ul);row.appendChild(d);
+    }
+    var btn=el('button','pick-path',targetId===pth.id?'✓ 已選為目標（看下方清單有用／沒用）':'選這條，看有用／沒用');
+    btn.type='button';btn.setAttribute('aria-pressed',targetId===pth.id?'true':'false');
+    btn.addEventListener('click',function(){targetId=pth.id;update();scrollToPick();});
+    row.appendChild(btn);
+    return row;
+  }
+  function renderMatch(r,rTrial,union){
+    curPaths=computePaths(r,checked);
+    var trialPaths=planned.size?computePaths(rTrial,union):null;
+    targetPath=null;
+    curPaths.forEach(function(pth){if(pth.id===targetId)targetPath=pth;});
+    if(targetSel.value!==(targetId||''))targetSel.value=targetId||'';
+    document.getElementById('filterUseful').hidden=!targetPath;
+    /* 1 目前符合哪條 */
+    var list=document.getElementById('matchList');list.innerHTML='';
+    document.getElementById('matchEmpty').style.display=checked.size?'none':'';
+    var moreBtn=document.getElementById('matchMore');
+    if(checked.size){
+      var basic=curPaths[0];
+      list.appendChild(matchRow(basic));
+      var others=curPaths.slice(1).filter(function(pth){return pth.pct>0;})
+        .sort(function(a,b){return (b.complete-a.complete)||(b.pct-a.pct)||(b.cr-a.cr);});
+      var show=showAllMatches?others:others.slice(0,10);
+      show.forEach(function(pth){list.appendChild(matchRow(pth));});
+      if(others.length>10){
+        moreBtn.hidden=false;
+        moreBtn.textContent=showAllMatches?'收起，只看最接近的 10 條':'看全部 '+others.length+' 條有進度的路徑';
+      }else moreBtn.hidden=true;
+      if(!others.length)list.appendChild(el('p','hint2','目前的課還沒推進任何模組／學程，先看上方畢業基本條件差什麼。'));
+    }else moreBtn.hidden=true;
+    /* 2 未來試算 */
+    var fSum=document.getElementById('futureSummary');
+    var fCh=document.getElementById('futureChanges');fCh.innerHTML='';
+    if(planned.size){
+      var pCr=0;planned.forEach(function(i){if(!(DATA.courses[i][2]&64))pCr+=DATA.courses[i][1];});
+      fSum.textContent='已加入未來 '+planned.size+' 門（'+pCr+' 學分）：試算總學分 '+rTrial.sums.total+'/128（目前 '+r.sums.total+'/128）。以下是路徑變化：';
+      var trialById={};trialPaths.forEach(function(pth){trialById[pth.id]=pth;});
+      var changes=curPaths.map(function(pth){
+        var t=trialById[pth.id];
+        return {cur:pth,trial:t,delta:t.pct-pth.pct,newDone:t.complete&&!pth.complete};
+      }).filter(function(x){return x.delta>0||x.newDone;})
+        .sort(function(a,b){return (b.newDone-a.newDone)||(b.delta-a.delta)||(b.trial.pct-a.trial.pct);});
+      if(!changes.length)fCh.appendChild(el('p','hint2','加入的未來課沒有推進任何路徑，換幾門試試，或看下方推薦。'));
+      changes.slice(0,8).forEach(function(x){
+        var row=el('div','change-row');
+        row.appendChild(el('span','type-tag',x.cur.def.type));
+        row.appendChild(document.createTextNode(' '+x.cur.def.name+'：'+x.cur.pct+'% → '));
+        row.appendChild(el('span','up',x.trial.pct+'%（+'+x.delta+'%）'));
+        if(x.newDone)row.appendChild(el('span','done-tag','　✓ 變成符合'));
+        row.appendChild(el('div','meta',x.trial.missText));
+        fCh.appendChild(row);
+      });
+      if(changes.length>8)fCh.appendChild(el('p','hint2','…另外還有 '+(changes.length-8)+' 條路徑被推進。'));
+    }else{
+      fSum.textContent='還沒加入未來課程。用下方「未來想修」模式勾假設要修的課，這裡會顯示哪些路徑變成完成、哪些更接近（% 變化）。未來課不算進目前進度。';
+    }
+    /* 推薦下一步 */
+    var recEl=document.getElementById('recList');recEl.innerHTML='';
+    recommendCourses(checked,planned,curPaths,targetId,6).forEach(function(rec){
+      var c=DATA.courses[rec.i];
+      var row=el('div','rec');
+      var grow=el('div','grow');
+      grow.appendChild(el('div','nm',c[0]+'（'+c[1]+' 學分・'+c[3]+'）'));
+      grow.appendChild(el('div','why','推進：'+(rec.why||'畢業基本條件')));
+      row.appendChild(grow);
+      var btn=el('button','add-future','＋未來');btn.type='button';
+      btn.setAttribute('aria-label','把 '+c[0]+' 加入未來想修');
+      btn.addEventListener('click',function(){planned.add(rec.i);update();});
+      row.appendChild(btn);
+      recEl.appendChild(row);
+    });
+    /* 3 目標路徑有用／沒用 */
+    var tInfo=document.getElementById('targetInfo');tInfo.innerHTML='';
+    if(!targetPath){
+      tInfo.appendChild(el('p','hint2','選定一條後，下方課程清單會把「有用（計入這條）」排前面並標 ✓，沒用的標 ✕；你已勾但不計入的會標 ⚠。'));
+    }else{
+      var pth=targetPath;
+      var head=el('div','mrow');
+      var top=el('div','top');
+      top.appendChild(el('span','type-tag',pth.def.type));
+      top.appendChild(el('span','name',pth.def.name));
+      if(pth.complete)top.appendChild(el('span','done-tag','✓ 已符合'));
+      top.appendChild(el('span','pct',pth.pct+'%'));
+      head.appendChild(top);
+      var bar=el('div','bar');var fill=el('i');fill.style.width=pth.pct+'%';bar.appendChild(fill);head.appendChild(bar);
+      head.appendChild(el('p','meta',pth.gotText));
+      head.appendChild(el('p','miss',pth.missText));
+      tInfo.appendChild(head);
+      var cu=0,cx=0,pu=0,px=0;
+      checked.forEach(function(i){if(pathUseful(pth.def,i))cu++;else cx++;});
+      planned.forEach(function(i){if(pathUseful(pth.def,i))pu++;else px++;});
+      tInfo.appendChild(el('p','miss','你已勾的課：有用 '+cu+' 門、沒用（不計入這條）'+cx+' 門。未來想修：有用 '+pu+' 門、沒用 '+px+' 門。'));
+      var miss=pth.missingCourses.filter(function(i){return !checked.has(i)&&!planned.has(i);});
+      if(miss.length&&!pth.complete){
+        tInfo.appendChild(el('p','hint2','這條還缺的課（點一下加入未來試算）：'));
+        var chips=el('div','miss-chips');
+        miss.slice(0,24).forEach(function(i){
+          var b=el('button',null,'＋ '+DATA.courses[i][0]+'（'+DATA.courses[i][1]+'）');b.type='button';
+          b.addEventListener('click',function(){planned.add(i);update();});
+          chips.appendChild(b);
+        });
+        tInfo.appendChild(chips);
+        if(miss.length>24)tInfo.appendChild(el('p','hint2','…還有 '+(miss.length-24)+' 門有用課程，在下方清單用「只看目標有用」看全部。'));
+      }
+      var onlyBtn=el('button','pick-path','只看這條有用的課 ↓');onlyBtn.type='button';
+      onlyBtn.addEventListener('click',function(){setFilter('useful');renderList();scrollToPick();});
+      tInfo.appendChild(onlyBtn);
+      var clearBtn=el('button','pick-path','清除目標');clearBtn.type='button';clearBtn.style.marginLeft='8px';
+      clearBtn.addEventListener('click',function(){
+        targetId=null;if(filter==='useful')setFilter('all');update();
+      });
+      tInfo.appendChild(clearBtn);
+    }
+  }
   function setBar(id,v,t){document.getElementById(id).style.width=pct(v,t)+'%';}
   function update(){
     var r=calc(checked),s=r.sums;
+    var union=new Set(checked);planned.forEach(function(i){union.add(i);});
+    var rTrial=calc(union);
     document.getElementById('mCount').textContent=s.n;
     document.getElementById('mTotal').textContent=s.total+' / 128';
-    document.getElementById('mGap').textContent=s.total>=128?'總學分已達 128':'還差 '+(128-s.total)+' 學分';
+    document.getElementById('mGap').textContent=(s.total>=128?'總學分已達 128':'還差 '+(128-s.total)+' 學分')
+      +(planned.size?'・試算 '+rTrial.sums.total+'/128':'');
     document.getElementById('sTotal').textContent=s.total+' / 128（'+pct(s.total,128)+'%）';
     document.getElementById('sReq').textContent=s.req+' / 55（'+pct(s.req,55)+'%）';
     document.getElementById('sGe').textContent=s.ge+' / 28（'+pct(s.ge,28)+'%）';
@@ -430,6 +867,13 @@ if(typeof document!=='undefined'){(function(){
     v.appendChild(document.createElement('br'));
     var b2=el('b',null,'還差：');v.appendChild(b2);
     v.appendChild(document.createTextNode(gaps.length?gaps.join('；')+'。':'學分面已齊，再確認申請程序與官方審核。'));
+    if(planned.size){
+      v.appendChild(document.createElement('br'));
+      var b3=el('b',null,'未來試算：');v.appendChild(b3);
+      var newNames=rTrial.names.filter(function(n){return r.names.indexOf(n)<0;});
+      v.appendChild(document.createTextNode('加入未來 '+planned.size+' 門後總學分 '+rTrial.sums.total+'/128'
+        +(newNames.length?'，新完成：'+newNames.join('、'):'，尚未新完成任何名稱')+'。詳見上方配對第 2 區。'));
+    }
     /* picked chips */
     var picked=document.getElementById('picked');picked.innerHTML='';
     document.getElementById('pickedEmpty').style.display=s.n?'none':'';
@@ -439,6 +883,16 @@ if(typeof document!=='undefined'){(function(){
       btn.type='button';btn.setAttribute('aria-label','取消勾選 '+c[0]);
       btn.addEventListener('click',function(){checked.delete(i);update();});
       picked.appendChild(btn);
+    });
+    var plannedEl=document.getElementById('planned');plannedEl.innerHTML='';
+    document.getElementById('plannedEmpty').style.display=planned.size?'none':'';
+    Array.from(planned).sort(function(a,b){return a-b;}).forEach(function(i){
+      var c=DATA.courses[i];
+      var btn=el('button',null,c[0]+'（'+c[1]+'）×');btn.type='button';
+      btn.style.borderColor='var(--gold)';
+      btn.setAttribute('aria-label','移除未來課程 '+c[0]);
+      btn.addEventListener('click',function(){planned.delete(i);update();});
+      plannedEl.appendChild(btn);
     });
     /* progress */
     r.progs.forEach(function(p,pi){
@@ -474,6 +928,7 @@ if(typeof document!=='undefined'){(function(){
     });
     uniUp(Math.min(r.uni.cr,48),48,'學分','已完成模組 '+r.uni.blocks+'/4 個・'+r.uni.colleges+'/4 學院',r.uni.complete,
       r.uni.list.length?r.uni.list.map(function(m){return [m.name+'（'+m.college+'・'+m.cr+' 學分）',true];}):[['尚未完成任一領域模組',false]]);
+    renderMatch(r,rTrial,union);
     renderList();
   }
   update();
