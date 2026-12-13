@@ -1,10 +1,13 @@
 {
-  "name": "中興大學學業導航系統",
-  "short_name": "學業導航",
+  "name": "中興電機課程地圖｜勾課算學分與畢業名稱",
+  "short_name": "課程地圖",
+  "description": "勾選修過／想修的課，計算學分並配對五大學程、領域模組、跨域專長與學分學程等畢業路徑。",
+  "lang": "zh-Hant",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f8f6",
-  "theme_color": "#173b32",
+  "background_color": "#f5f7f4",
+  "theme_color": "#0b5d3b",
   "icons": [
     {
       "src": "assets/favicon.svg",
