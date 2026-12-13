@@ -241,3 +241,14 @@ Repository → Settings → Pages → Deploy from a branch → Branch: `main` �
 - 桌面自主學習卡片改為三欄排列，較窄桌面／平板改為兩欄，手機維持單欄；新增官方實施要點與成效評量頁連結。
 - 新增自動測試，驗證點數換算、認可課程門檻、惠蓀講座限制、生活實踐上限及舊資料安全遷移。
 - 詳細規則與官方來源見 [data/school-wide-rules.md](data/school-wide-rules.md) 第25節。
+
+## 詳細課程資料補充（1151 開課／領域模組／跨域專長／學分學程）
+
+新增四份資料檔（皆為公開官方來源整理，核實日期 2026-12-13；未核實項目一律標示 `pending-verification`，正式採計以校方審核為準）：
+
+- `data/course-catalog/ee-offerings-1151.json`：115學年度第1學期電機工程學系學士班（U64A）實際開課 46 筆（一年級6、二年級8、三年級15、四年級專題（二）分班17），逐門含學分、必選修、年級與候選類別。開課已查證（`verified-offering`），但畢業學分採計仍為 `pending-verification`，`plans` 只連候選類別、不直接連畢業條件 id；課號級對照完成前不得自動認列。驗證：`node scripts/validate-ee-offerings-1151.js`。
+- `data/course-catalog/domain-modules.json`：教務處領域模組 98 個模組、781 門課（含電機5模組36門、外系93模組745門），逐門含學分、層級（基礎/核心/應用）、開課單位與模組門檻，`categories` 支援勾選後自動判斷學分與類別。本輪逐欄核對 10 個模組標 `verified`，其餘標 `pending-verification`（代碼/標題已對官方列表核對，明細未逐頁重抓）。
+- `data/course-catalog/cross-domain-specialties.json`：跨域專長 41 個目標（補入電機通訊/資訊/系統與控制/半導體四組），其中 11 個目標已逐門收錄共 187 門課，其餘 30 個附官方科目表 PDF 連結並標 `pending-verification`（多為掃描檔，待人工/OCR 轉錄）。
+- `data/course-catalog/credit-programs.json`：學分學程 39 個目標，其中半導體元件整合學程已逐門收錄 30 門課，其餘附官方連結並標 `pending-verification`；未逐門核實者 `requiredCredits` 僅為校級最低門檻，個別學程可能更高。
+
+前端接線尚未完成：目前 `src/course-map.js` 只載入電機114課程地圖與學位路徑資料。最小接線步驟（加 fetch 並以 id 去重 concat、畢業審核頁同步載入、候選類別只顯示未認列小計、專題分班單選防呆）見 PR 說明；在接線與課號級對照完成前，這些資料檔不影響現有頁面行為。

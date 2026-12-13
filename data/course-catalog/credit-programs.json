@@ -1,0 +1,937 @@
+{
+  "schemaVersion": "1.0",
+  "datasetId": "nchu-credit-programs",
+  "verifiedAt": "2026-12-13",
+  "title": "國立中興大學大學部跨領域學分學程暨微學分學程",
+  "sources": [
+    {
+      "title": "教務處：大學部跨領域學分學程列表（分頁page-file.2164.0／.10／.20／.30）",
+      "url": "https://oaa.nchu.edu.tw/zh-tw/unit-page-p.342/page-file.2164",
+      "type": "official-list",
+      "evidence": [
+        "編號1～39學分學程名稱與課程規劃PDF連結",
+        "另列「興創智慧學分學程（含微學分學程）」註明111學年度第二學期起停止申請，未列入programs"
+      ]
+    },
+    {
+      "title": "國立中興大學學分學程實施要點（115.11.4第92次教務會議通過）",
+      "url": "https://oaa.nchu.edu.tw/_run.php?work=down&file=ca40ee7ec7fd6268f4273418514798b2d572b3c5.pdf&name=L3-07國立中興大學學分學程實施要點（1151104）.pdf",
+      "type": "official-regulation",
+      "evidence": [
+        "第五點：大學部跨領域學分學程至少12學分，所屬／單獨設置微學分學程至少6學分，產業微學分學程至少6學分",
+        "第五點：學分學程至少6學分、微學分學程至少4學分不屬於原主修、雙主修、輔系應修課程（產業微學分學程不受此限）"
+      ]
+    },
+    {
+      "title": "各學程官方課程規劃PDF（見各program.sourceUrl）",
+      "url": "https://oaa.nchu.edu.tw/zh-tw/unit-page-p.342/page-file.2164",
+      "type": "official-program-documents",
+      "evidence": [
+        "39份PDF中僅動物福祉學分學程有文字層（課程附件仍為掃描頁），其餘均為掃描檔",
+        "半導體元件整合學分學程經逐頁目視轉錄：基礎3＋元件開發至少6＋製程整合至少6＝15學分，微學分學程9學分"
+      ]
+    }
+  ],
+  "limitations": [
+    "先前targets.json列34個學分學程目標，漏列醫學人文的跨領域實踐、動物科學產業微學分、流域整合治理與社會共融、經濟動物產業微學分、實驗動物產業微學分、伴侶動物營養產業微學分等，且多筆PDF連結為空；本資料依教務處列表頁補為39個編號學程並補齊官方PDF連結，含微學分學程者以microProgram欄位表示，不另拆目標（半導體微學分學程已核實9學分）。",
+    "除半導體元件整合（逐門收錄）與動物福祉（結構已核實、課程附件待核實）外，其餘37個學程之官方PDF為掃描檔且本環境無OCR工具，標pending-verification、courses為空，不推測課程。",
+    "pending-verification學程之requiredCredits僅為校級最低門檻，個別學程實際學分、類別與課程須以官方PDF為準。",
+    "不同學分學程相同名稱或經核定等同課程可同時認列為不同學分學程要求，惟畢業學分只採計一次（實施要點第六點）。",
+    "本資料僅供學業規劃參考，不取代教務處與各學程正式規定及審查結果。"
+  ],
+  "programs": [
+    {
+      "id": "credit-program-01",
+      "officialListOrder": 1,
+      "name": "食品加工與管理學程",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=41b9da12e0f59d626c06d9985ac243e02ac7590f.pdf&name=食品加工與管理學程.pdf",
+      "requiredCredits": 12,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。"
+    },
+    {
+      "id": "credit-program-02",
+      "officialListOrder": 2,
+      "name": "植物生物科技學程",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=26e11256e8212e72e0b30d9de41988a9692ffc49.pdf&name=植物生物科技學程.pdf",
+      "requiredCredits": 12,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。"
+    },
+    {
+      "id": "credit-program-03",
+      "officialListOrder": 3,
+      "name": "環境生物科技學程",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=bc201e646d8b0807bb74bb371af4b47574dbea79.pdf&name=環境生物科技學程.pdf",
+      "requiredCredits": 12,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。"
+    },
+    {
+      "id": "credit-program-04",
+      "officialListOrder": 4,
+      "name": "防災科技學程(含微學分學程)",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=cc569c0f4c537117b3e503445f80afd9bbb75494.pdf&name=防災科技(微)學分學程(114-1適用)(公告)114.12.22.pdf",
+      "requiredCredits": 12,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。",
+      "microProgram": {
+        "included": true,
+        "requiredCredits": 6,
+        "requiredCreditsBasis": "general-minimum-pending-program-verification",
+        "note": "列表名稱註明含微學分學程；微學分學程實際名稱、學分與課程待官方PDF核實。"
+      }
+    },
+    {
+      "id": "credit-program-05",
+      "officialListOrder": 5,
+      "name": "數位人文與資訊應用學程(含微學分學程)",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=94696834f26af06cb69ed725c9ce9d830d15aff9.pdf&name=數位人文與資訊應用(微)學分學程(114-2適用)(公告)114.12.22.pdf",
+      "requiredCredits": 12,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。",
+      "microProgram": {
+        "included": true,
+        "requiredCredits": 6,
+        "requiredCreditsBasis": "general-minimum-pending-program-verification",
+        "note": "列表名稱註明含微學分學程；微學分學程實際名稱、學分與課程待官方PDF核實。"
+      }
+    },
+    {
+      "id": "credit-program-06",
+      "officialListOrder": 6,
+      "name": "永續環境學程(含微學分學程)",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=fd992f3dd1e2fc35d3b2a0d694d60dd45e2d7032.pdf&name=永續環境(微)學分學程(114-1適用)(公告)114.12.22.pdf",
+      "requiredCredits": 12,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。",
+      "microProgram": {
+        "included": true,
+        "requiredCredits": 6,
+        "requiredCreditsBasis": "general-minimum-pending-program-verification",
+        "note": "列表名稱註明含微學分學程；微學分學程實際名稱、學分與課程待官方PDF核實。"
+      }
+    },
+    {
+      "id": "credit-program-07",
+      "officialListOrder": 7,
+      "name": "日本與亞太區域研究學分學程",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=f1a9feb7049dd6ec47eed3c69b6bad652b08ec1e.pdf&name=日本與亞太區域研究學分學程.pdf",
+      "requiredCredits": 12,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。"
+    },
+    {
+      "id": "credit-program-08",
+      "officialListOrder": 8,
+      "name": "創業學分學程(含微學分學程)",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=d0f4715fcd529807aeaa9ebe2b77f9b1425c8f33.pdf&name=創業(微)學分學程(114-2適用)(公告)114.12.22.pdf",
+      "requiredCredits": 12,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。",
+      "microProgram": {
+        "included": true,
+        "requiredCredits": 6,
+        "requiredCreditsBasis": "general-minimum-pending-program-verification",
+        "note": "列表名稱註明含微學分學程；微學分學程實際名稱、學分與課程待官方PDF核實。"
+      }
+    },
+    {
+      "id": "credit-program-09",
+      "officialListOrder": 9,
+      "name": "農場場長學分學程(含微學分學程)",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=be864f90b2f4f894bb667bc8903f3153cbb810db.pdf&name=農場場長學分學程(含微學分學程).pdf",
+      "requiredCredits": 12,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。",
+      "microProgram": {
+        "included": true,
+        "requiredCredits": 6,
+        "requiredCreditsBasis": "general-minimum-pending-program-verification",
+        "note": "列表名稱註明含微學分學程；微學分學程實際名稱、學分與課程待官方PDF核實。"
+      }
+    },
+    {
+      "id": "credit-program-10",
+      "officialListOrder": 10,
+      "name": "資料科學學程",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=31e12a4f218ae177a29770dd124849c6bd956d05.pdf&name=資料科學學程.pdf",
+      "requiredCredits": 12,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。"
+    },
+    {
+      "id": "credit-program-11",
+      "officialListOrder": 11,
+      "name": "廢棄物利用之循環經濟學分學程(含微學分學程)",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=7e9c9685092eea61be681083556a3ae56f7e401c.pdf&name=廢棄物利用之循環經濟學分學程(含微學分學程).pdf",
+      "requiredCredits": 12,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。",
+      "microProgram": {
+        "included": true,
+        "requiredCredits": 6,
+        "requiredCreditsBasis": "general-minimum-pending-program-verification",
+        "note": "列表名稱註明含微學分學程；微學分學程實際名稱、學分與課程待官方PDF核實。"
+      }
+    },
+    {
+      "id": "credit-program-12",
+      "officialListOrder": 12,
+      "name": "畜牧場智慧管理學分學程(含微學分學程)",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=acd8b7359747d2405c18cd9e959c13e72425534f.pdf&name=畜牧場智慧管理學分學程.pdf",
+      "requiredCredits": 12,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。",
+      "microProgram": {
+        "included": true,
+        "requiredCredits": 6,
+        "requiredCreditsBasis": "general-minimum-pending-program-verification",
+        "note": "列表名稱註明含微學分學程；微學分學程實際名稱、學分與課程待官方PDF核實。"
+      }
+    },
+    {
+      "id": "credit-program-13",
+      "officialListOrder": 13,
+      "name": "華語教學學程",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=86b2d44fcb77a00dc2ec5536813413f927841b36.pdf&name=13.華語教學學程(114.07公告，113-2-3異動).pdf",
+      "requiredCredits": 12,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。"
+    },
+    {
+      "id": "credit-program-14",
+      "officialListOrder": 14,
+      "name": "教育大數據學分學程(含微學分學程)",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=5c963520cdc8057d29f5335837846223bfd66cb4.pdf&name=教育大數據學分學程(114-2適用)(公告)114.12.24.pdf",
+      "requiredCredits": 12,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。",
+      "microProgram": {
+        "included": true,
+        "requiredCredits": 6,
+        "requiredCreditsBasis": "general-minimum-pending-program-verification",
+        "note": "列表名稱註明含微學分學程；微學分學程實際名稱、學分與課程待官方PDF核實。"
+      }
+    },
+    {
+      "id": "credit-program-15",
+      "officialListOrder": 15,
+      "name": "食品安全智慧管理學分學程(含微學分學程)",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=ff5a971aa8540cc5ac9f592fe28c6fafc414808f.pdf&name=食品安全智慧管理學分學程(含微學分學程).pdf",
+      "requiredCredits": 12,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。",
+      "microProgram": {
+        "included": true,
+        "requiredCredits": 6,
+        "requiredCreditsBasis": "general-minimum-pending-program-verification",
+        "note": "列表名稱註明含微學分學程；微學分學程實際名稱、學分與課程待官方PDF核實。"
+      }
+    },
+    {
+      "id": "credit-program-16",
+      "officialListOrder": 16,
+      "name": "食農教育學分學程(含微學分學程)",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=1f1ab6c1c950f22fdea074bf2e9ae093889abfbf.pdf&name=食農教育學分學程(含微學分學程).pdf",
+      "requiredCredits": 12,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。",
+      "microProgram": {
+        "included": true,
+        "requiredCredits": 6,
+        "requiredCreditsBasis": "general-minimum-pending-program-verification",
+        "note": "列表名稱註明含微學分學程；微學分學程實際名稱、學分與課程待官方PDF核實。"
+      }
+    },
+    {
+      "id": "credit-program-17",
+      "officialListOrder": 17,
+      "name": "半導體元件整合學分學程(含微學分學程)",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=f56138f15b4ea02eca66c7eea30ab004778f6346.pdf&name=17.半導體元件整合學分學程(含微學分學程).pdf",
+      "requiredCredits": 15,
+      "requiredCreditsBasis": "verified-program-document",
+      "status": "verified",
+      "transcriptionMethod": "visual-transcription-of-official-scanned-pdf",
+      "categories": [
+        {
+          "id": "foundation",
+          "name": "基礎科目",
+          "minCredits": 3,
+          "note": "基礎科目3學分，同組僅認定一門課。"
+        },
+        {
+          "id": "device-development",
+          "name": "元件開發領域",
+          "minCredits": 6,
+          "note": "二大領域每項領域至少任選6學分；各equivalenceGroup僅認定一門課。"
+        },
+        {
+          "id": "process-integration",
+          "name": "製程整合領域",
+          "minCredits": 6,
+          "note": "二大領域每項領域至少任選6學分；各equivalenceGroup僅認定一門課。"
+        }
+      ],
+      "courses": [
+        {
+          "id": "credit-program-17-c01",
+          "name": "電子學(一)",
+          "credits": 3,
+          "category": "foundation",
+          "offeringUnit": "電機工程學系",
+          "equivalenceGroup": "semi-foundation-electronics",
+          "degreeLevel": "U",
+          "note": "同組「僅認定一門課」。"
+        },
+        {
+          "id": "credit-program-17-c02",
+          "name": "應用電子學(一)",
+          "credits": 3,
+          "category": "foundation",
+          "offeringUnit": "物理學系",
+          "equivalenceGroup": "semi-foundation-electronics",
+          "degreeLevel": "U",
+          "note": "同組「僅認定一門課」。"
+        },
+        {
+          "id": "credit-program-17-c03",
+          "name": "電子學概論",
+          "credits": 3,
+          "category": "foundation",
+          "offeringUnit": "電機資訊學院學士班",
+          "equivalenceGroup": "semi-foundation-electronics",
+          "degreeLevel": "U",
+          "note": "同組「僅認定一門課」。"
+        },
+        {
+          "id": "credit-program-17-c04",
+          "name": "應用電子學",
+          "credits": 3,
+          "category": "foundation",
+          "offeringUnit": "材料科學與工程學系",
+          "equivalenceGroup": "semi-foundation-electronics",
+          "degreeLevel": "U",
+          "note": "同組「僅認定一門課」。"
+        },
+        {
+          "id": "credit-program-17-c05",
+          "name": "電子學",
+          "credits": 3,
+          "category": "foundation",
+          "offeringUnit": "機械工程學系",
+          "equivalenceGroup": "semi-foundation-electronics",
+          "degreeLevel": "U",
+          "note": "同組「僅認定一門課」。"
+        },
+        {
+          "id": "credit-program-17-c06",
+          "name": "半導體元件",
+          "credits": 3,
+          "category": "device-development",
+          "offeringUnit": "電機工程學系",
+          "equivalenceGroup": "semi-device-physics",
+          "degreeLevel": "U",
+          "note": "同組「僅認定一門課」。"
+        },
+        {
+          "id": "credit-program-17-c07",
+          "name": "半導體元件物理",
+          "credits": 3,
+          "category": "device-development",
+          "offeringUnit": "材料科學與工程學系",
+          "equivalenceGroup": "semi-device-physics",
+          "degreeLevel": "U",
+          "note": "同組「僅認定一門課」。"
+        },
+        {
+          "id": "credit-program-17-c08",
+          "name": "光電半導體元件物理",
+          "credits": 3,
+          "category": "device-development",
+          "offeringUnit": "物理學系",
+          "equivalenceGroup": "semi-device-physics",
+          "degreeLevel": "U",
+          "note": "同組「僅認定一門課」。"
+        },
+        {
+          "id": "credit-program-17-c09",
+          "name": "固態物理(一)",
+          "credits": 3,
+          "category": "device-development",
+          "offeringUnit": "物理學系",
+          "equivalenceGroup": "semi-solid-state",
+          "degreeLevel": "U",
+          "note": "同組「僅認定一門課」。"
+        },
+        {
+          "id": "credit-program-17-c10",
+          "name": "固態物理導論",
+          "credits": 3,
+          "category": "device-development",
+          "offeringUnit": "材料科學與工程學系",
+          "equivalenceGroup": "semi-solid-state",
+          "degreeLevel": "U",
+          "note": "同組「僅認定一門課」。"
+        },
+        {
+          "id": "credit-program-17-c11",
+          "name": "固態物理(一)",
+          "credits": 3,
+          "category": "device-development",
+          "offeringUnit": "材料科學與工程學系",
+          "equivalenceGroup": "semi-solid-state",
+          "degreeLevel": "M",
+          "note": "同組「僅認定一門課」。"
+        },
+        {
+          "id": "credit-program-17-c12",
+          "name": "量子物理(一)",
+          "credits": 3,
+          "category": "device-development",
+          "offeringUnit": "物理學系",
+          "equivalenceGroup": "semi-quantum",
+          "degreeLevel": "U",
+          "note": "同組「僅認定一門課」。"
+        },
+        {
+          "id": "credit-program-17-c13",
+          "name": "量子力學(一)",
+          "credits": 3,
+          "category": "device-development",
+          "offeringUnit": "物理學系",
+          "equivalenceGroup": "semi-quantum",
+          "degreeLevel": "M",
+          "note": "同組「僅認定一門課」。"
+        },
+        {
+          "id": "credit-program-17-c14",
+          "name": "光電元件",
+          "credits": 3,
+          "category": "device-development",
+          "offeringUnit": "電機工程學系",
+          "equivalenceGroup": "semi-optoelectronics",
+          "degreeLevel": "U",
+          "note": "同組「僅認定一門課」。"
+        },
+        {
+          "id": "credit-program-17-c15",
+          "name": "光電子學",
+          "credits": 3,
+          "category": "device-development",
+          "offeringUnit": "電機工程學系",
+          "equivalenceGroup": "semi-optoelectronics",
+          "degreeLevel": "M",
+          "note": "同組「僅認定一門課」。"
+        },
+        {
+          "id": "credit-program-17-c16",
+          "name": "積體光學",
+          "credits": 3,
+          "category": "device-development",
+          "offeringUnit": "電機工程學系",
+          "equivalenceGroup": "semi-optoelectronics",
+          "degreeLevel": "M",
+          "note": "同組「僅認定一門課」。"
+        },
+        {
+          "id": "credit-program-17-c17",
+          "name": "光電構裝技術",
+          "credits": 3,
+          "category": "device-development",
+          "offeringUnit": "電機工程學系",
+          "equivalenceGroup": "semi-optoelectronics",
+          "degreeLevel": "M",
+          "note": "同組「僅認定一門課」。"
+        },
+        {
+          "id": "credit-program-17-c18",
+          "name": "半導體製造技術",
+          "credits": 3,
+          "category": "process-integration",
+          "offeringUnit": "物理學系",
+          "equivalenceGroup": "semi-fabrication-intro",
+          "degreeLevel": "U",
+          "note": "同組「僅認定一門課」。"
+        },
+        {
+          "id": "credit-program-17-c19",
+          "name": "半導體製程與設備概論",
+          "credits": 3,
+          "category": "process-integration",
+          "offeringUnit": "材料科學與工程學系",
+          "equivalenceGroup": "semi-fabrication-intro",
+          "degreeLevel": "U",
+          "note": "同組「僅認定一門課」。"
+        },
+        {
+          "id": "credit-program-17-c20",
+          "name": "半導體製程設備導論",
+          "credits": 3,
+          "category": "process-integration",
+          "offeringUnit": "機械工程學系",
+          "equivalenceGroup": "semi-fabrication-intro",
+          "degreeLevel": "U",
+          "note": "同組「僅認定一門課」。"
+        },
+        {
+          "id": "credit-program-17-c21",
+          "name": "超大型積體電路設計導論",
+          "credits": 3,
+          "category": "process-integration",
+          "offeringUnit": "電機工程學系",
+          "equivalenceGroup": "semi-vlsi-design",
+          "degreeLevel": "U",
+          "note": "同組「僅認定一門課」。"
+        },
+        {
+          "id": "credit-program-17-c22",
+          "name": "電腦輔助超大型積體電路設計",
+          "credits": 3,
+          "category": "process-integration",
+          "offeringUnit": "電機工程學系",
+          "equivalenceGroup": "semi-vlsi-design",
+          "degreeLevel": "M",
+          "note": "同組「僅認定一門課」。"
+        },
+        {
+          "id": "credit-program-17-c23",
+          "name": "半導體工程",
+          "credits": 3,
+          "category": "process-integration",
+          "offeringUnit": "電機工程學系",
+          "equivalenceGroup": "semi-process-tech",
+          "degreeLevel": "U",
+          "note": "同組「僅認定一門課」。"
+        },
+        {
+          "id": "credit-program-17-c24",
+          "name": "平面顯示器製造技術專論",
+          "credits": 3,
+          "category": "process-integration",
+          "offeringUnit": "電機工程學系",
+          "equivalenceGroup": "semi-process-tech",
+          "degreeLevel": "M",
+          "note": "同組「僅認定一門課」。"
+        },
+        {
+          "id": "credit-program-17-c25",
+          "name": "超大型積體電路尖端製造技術",
+          "credits": 3,
+          "category": "process-integration",
+          "offeringUnit": "電機工程學系",
+          "equivalenceGroup": "semi-process-tech",
+          "degreeLevel": "M",
+          "note": "同組「僅認定一門課」。"
+        },
+        {
+          "id": "credit-program-17-c26",
+          "name": "微電子製造技術",
+          "credits": 3,
+          "category": "process-integration",
+          "offeringUnit": "化學工程學系",
+          "equivalenceGroup": "semi-process-tech",
+          "degreeLevel": "M",
+          "note": "同組「僅認定一門課」。"
+        },
+        {
+          "id": "credit-program-17-c27",
+          "name": "薄膜製程",
+          "credits": 3,
+          "category": "process-integration",
+          "offeringUnit": "材料科學與工程學系",
+          "equivalenceGroup": "semi-thin-film",
+          "degreeLevel": "U",
+          "note": "同組「僅認定一門課」。"
+        },
+        {
+          "id": "credit-program-17-c28",
+          "name": "電漿製程技術",
+          "credits": 3,
+          "category": "process-integration",
+          "offeringUnit": "材料科學與工程學系",
+          "equivalenceGroup": "semi-thin-film",
+          "degreeLevel": "M",
+          "note": "同組「僅認定一門課」。"
+        },
+        {
+          "id": "credit-program-17-c29",
+          "name": "材料分析(一)",
+          "credits": 3,
+          "category": "process-integration",
+          "offeringUnit": "材料科學與工程學系",
+          "equivalenceGroup": "semi-material-analysis",
+          "degreeLevel": "U",
+          "note": "同組「僅認定一門課」。"
+        },
+        {
+          "id": "credit-program-17-c30",
+          "name": "材料分析(二)",
+          "credits": 3,
+          "category": "process-integration",
+          "offeringUnit": "材料科學與工程學系",
+          "equivalenceGroup": "semi-material-analysis",
+          "degreeLevel": "U",
+          "note": "同組「僅認定一門課」。"
+        }
+      ],
+      "requirementNote": "合計須達15學分，至少6學分不屬於學生主修、輔系、其他主修學程應修之課程。degreeLevel U=學士課程、M=碩士課程（規劃表附註）；碩士課程是否可修讀／採計依當期規定確認。",
+      "microProgram": {
+        "name": "半導體元件整合微學分學程",
+        "requiredCredits": 9,
+        "requiredCreditsBasis": "verified-program-document",
+        "categories": [
+          {
+            "id": "foundation",
+            "minCredits": 3
+          },
+          {
+            "id": "device-development",
+            "minCredits": 3
+          },
+          {
+            "id": "process-integration",
+            "minCredits": 3
+          }
+        ],
+        "requirementNote": "基礎科目3學分，二大領域每項至少任選3學分，至少4學分不屬於學生主修、輔系、其他主修學程應修之課程，合計須達9學分；課程清單同本學分學程courses。"
+      }
+    },
+    {
+      "id": "credit-program-18",
+      "officialListOrder": 18,
+      "name": "動物福祉學分學程",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=1aa92b73f41bfb2f0419dd5194f88e5438baa01e.pdf&name=動物福祉學分學程.pdf",
+      "requiredCredits": 12,
+      "requiredCreditsBasis": "verified-program-document",
+      "status": "partially-verified",
+      "transcriptionMethod": "official-pdf-text-layer (課程附件為掃描頁，未逐門收錄)",
+      "categories": [
+        {
+          "id": "required",
+          "name": "基礎課程必修",
+          "minCredits": 2
+        },
+        {
+          "id": "elective",
+          "name": "選修課程",
+          "minCredits": 10
+        }
+      ],
+      "courses": [],
+      "requirementNote": "基礎課程必修2學分、選修至少10學分，至少6學分不屬於原主修、雙主修、輔系應修課程，合計達12學分以上授予證書；動物福利學、動物傳染病學、獸醫法規與倫理、普通動物學、獸醫公共衛生學僅限獸醫學系學生選修。課程附件頁為掃描檔，逐門清單待核實（見sourceUrl）。"
+    },
+    {
+      "id": "credit-program-19",
+      "officialListOrder": 19,
+      "name": "地方行銷暨運動觀光微學分學程",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=9f920b85849ce742ba6f6829b690ebcc546c4c00.pdf&name=19.地方行銷暨運動觀光微學分學程(114.07公告，113-2-4異動).pdf",
+      "requiredCredits": 6,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。"
+    },
+    {
+      "id": "credit-program-20",
+      "officialListOrder": 20,
+      "name": "「精準醫學」跨領域科技微學分學程",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=49960234297479e8cf09e4b71c0fcbd440bfcebe.pdf&name=「精準醫學」跨領域科技微學分學程.pdf",
+      "requiredCredits": 6,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。"
+    },
+    {
+      "id": "credit-program-21",
+      "officialListOrder": 21,
+      "name": "生技創新創業微學分學程",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=a345e899d0f93fbc6df28f55db85864be7776dc7.pdf&name=生技創新創業微學分學程.pdf",
+      "requiredCredits": 6,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。"
+    },
+    {
+      "id": "credit-program-22",
+      "officialListOrder": 22,
+      "name": "人工智慧探索應用學分學程  (原：基礎應用)",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=a6988f8a89259099de2b8a7903f1ff8a9f887412.pdf&name=人工智慧探索應用學分學程(114-2適用)(公告)114.12.24.pdf",
+      "requiredCredits": 12,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。"
+    },
+    {
+      "id": "credit-program-23",
+      "officialListOrder": 23,
+      "name": "醫學人文的跨領域實踐學分學程(含微學分學程)",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=0409e69a0a3b8d1221f1651fb3cacf6eaa6cd8f5.pdf&name=23.醫學人文的跨領域實踐學分學程(含微學分學程)(114-2適用)公告114.12.24.pdf",
+      "requiredCredits": 12,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。",
+      "microProgram": {
+        "included": true,
+        "requiredCredits": 6,
+        "requiredCreditsBasis": "general-minimum-pending-program-verification",
+        "note": "列表名稱註明含微學分學程；微學分學程實際名稱、學分與課程待官方PDF核實。"
+      }
+    },
+    {
+      "id": "credit-program-24",
+      "officialListOrder": 24,
+      "name": "AI治理與永續發展學分學程",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=f71bf9695af91b2ae03e61551730e164838f2fa3.pdf&name=24.AI治理與永續發展學分學程(114.07公告，113-2-4新增).pdf",
+      "requiredCredits": 12,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。"
+    },
+    {
+      "id": "credit-program-25",
+      "officialListOrder": 25,
+      "name": "智慧計算應用學分學程(含微學分學程)",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=10de5db97b73165e7ad60d1a5a4c17fb78146a48.pdf&name=25.智慧計算應用學分學程(含微學分學程)(114.07公告，113-2-4新增).pdf",
+      "requiredCredits": 12,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。",
+      "microProgram": {
+        "included": true,
+        "requiredCredits": 6,
+        "requiredCreditsBasis": "general-minimum-pending-program-verification",
+        "note": "列表名稱註明含微學分學程；微學分學程實際名稱、學分與課程待官方PDF核實。"
+      }
+    },
+    {
+      "id": "credit-program-26",
+      "officialListOrder": 26,
+      "name": "AI導向健康醫學跨領域學分學程",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=75df48c2fa42f082c202240c4039eb1d99748b9c.pdf&name=26.AI導向健康醫學跨領域學分學程(114.07公告，113-2-4新增).pdf",
+      "requiredCredits": 12,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。"
+    },
+    {
+      "id": "credit-program-27",
+      "officialListOrder": 27,
+      "name": "動物科學產業微學分學程",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=a22b18b5c3f654b5e40ddc6b82215203101146b8.pdf&name=27.動物科學產業微學分學程(114.07公告，113-2-4新增).pdf",
+      "requiredCredits": 6,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。"
+    },
+    {
+      "id": "credit-program-28",
+      "officialListOrder": 28,
+      "name": "流域整合治理與社會共融學程",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=55de90ec6f7d385ba8ab921cab816a8a7f18e9c3.pdf&name=流域整合治理與社會共融學分學程(114-2適用)(公告)114.12.22.pdf",
+      "requiredCredits": 12,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。"
+    },
+    {
+      "id": "credit-program-29",
+      "officialListOrder": 29,
+      "name": "企業實習與產業接軌微學分學程",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=dcb68883d536c3ee6e51bb6123c639ec25b8174e.pdf&name=企業實習與產業接軌微學分學程(114-2適用)(公告)114.12.22.pdf",
+      "requiredCredits": 6,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。"
+    },
+    {
+      "id": "credit-program-30",
+      "officialListOrder": 30,
+      "name": "人工智慧工業應用學分學程",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=576a33e474ca584d905ebc58835153be12986f6c.pdf&name=30.人工智慧工業應用學分學程(114-2適用)公告114.12.24.pdf",
+      "requiredCredits": 12,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。"
+    },
+    {
+      "id": "credit-program-31",
+      "officialListOrder": 31,
+      "name": "人工智慧自然語言技術學分學程",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=46580a135e9668af8a54ce604e683921ad60c84d.pdf&name=31.人工智慧自然語言技術學分學程(114-2適用)公告114.12.24.pdf",
+      "requiredCredits": 12,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。"
+    },
+    {
+      "id": "credit-program-32",
+      "officialListOrder": 32,
+      "name": "人工智慧視覺技術學分學程",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=3548c52e320c808071f07adab203ddc38ec42bb0.pdf&name=32.人工智慧視覺技術學分學程(114-2適用)公告114.12.24.pdf",
+      "requiredCredits": 12,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。"
+    },
+    {
+      "id": "credit-program-33",
+      "officialListOrder": 33,
+      "name": "人工智慧資訊安全技術學分學程",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=40a0e49fbd8b642f55da41c2c98f587dc06130a5.pdf&name=1151人工智慧資訊安全技術學分學程.pdf",
+      "requiredCredits": 12,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。"
+    },
+    {
+      "id": "credit-program-34",
+      "officialListOrder": 34,
+      "name": "經濟動物產業微學分學程",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=8732aed83a9340d44f8fb9c0d835399ab411ecde.pdf&name=1151經濟動物產業微學分學程.pdf",
+      "requiredCredits": 6,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。"
+    },
+    {
+      "id": "credit-program-35",
+      "officialListOrder": 35,
+      "name": "實驗動物產業微學分學程",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=f53aa08fd22a4e8e1f5ef5ab748891586e765185.pdf&name=1151實驗動物產業微學分學程.pdf",
+      "requiredCredits": 6,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。"
+    },
+    {
+      "id": "credit-program-36",
+      "officialListOrder": 36,
+      "name": "智慧科技產業微學分學程",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=bf1373018890a7c66bfe52a5caab8ff325e7c50b.pdf&name=1151智慧科技產業微學分學程.pdf",
+      "requiredCredits": 6,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。"
+    },
+    {
+      "id": "credit-program-37",
+      "officialListOrder": 37,
+      "name": "考古跨域實作微學分學程",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=24f212a64c7f2f13a0987962a6fccb28d703cb13.pdf&name=1151考古跨域實作微學分學程.pdf",
+      "requiredCredits": 6,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。"
+    },
+    {
+      "id": "credit-program-38",
+      "officialListOrder": 38,
+      "name": "園藝療育學分學程",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=64bfd1d19423c4edb8f6e1b666addad3a64dc7a8.pdf&name=1151園藝療育學分學程.pdf",
+      "requiredCredits": 12,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。"
+    },
+    {
+      "id": "credit-program-39",
+      "officialListOrder": 39,
+      "name": "伴侶動物營養產業微學分學程",
+      "sourceUrl": "https://oaa.nchu.edu.tw/_run.php?work=down&file=efca44288d0667a2b5c866055336d8822fc3f31b.pdf&name=1151伴侶動物營養產業微學分學程.pdf",
+      "requiredCredits": 6,
+      "requiredCreditsBasis": "general-minimum-pending-program-verification",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方課程規劃PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植。requiredCredits為校級實施要點之最低門檻（大學部學分學程至少12學分、微學分學程至少6學分），個別學程實際要求可能更高，須以sourceUrl官方PDF為準並待人工／OCR核實。"
+    }
+  ]
+}
