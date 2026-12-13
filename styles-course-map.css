@@ -147,3 +147,56 @@
 .ge-self-calc span{font-size:10px}
 @media(max-width:1199px) and (min-width:751px){.ge-self-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:750px){.ge-self-cards{grid-template-columns:1fr}}
+
+/* 候選資料層（115-1 開課／領域模組／跨域專長／學分學程）：大勾選框與進度卡 */
+.course-check{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 10px;border-top:1px solid #e8eee9;background:#f8faf8;color:#40584a;font-size:11px;font-weight:750;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.course-check input[type=checkbox]{width:24px;height:24px;flex:0 0 auto;margin:0;accent-color:#1d6848;cursor:pointer}
+.course-check.added{background:#e5f4eb;color:#226744}
+.course-check:focus-within{outline:2px solid #1d6848;outline-offset:-2px}
+.ge-course-card .course-check{width:100%}
+.filter-btn{min-height:40px;cursor:pointer}
+.render-limit-note{padding:12px;border:1px dashed #cbd8cf;border-radius:11px;background:#f8faf8;color:#5b6d62;font-size:11px;line-height:1.7;text-align:center}
+.show-more-btn{min-height:44px;margin-left:8px;padding:8px 14px;border:1px solid var(--green);border-radius:8px;background:#fff;color:var(--green);font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.catalog-progress{margin:0 0 14px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.catalog-progress-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+.catalog-progress-head h2{margin:5px 0;font-size:20px;color:#203c32}
+.catalog-progress-head p{margin:0;color:var(--muted);font-size:11px;line-height:1.7;max-width:820px}
+.progress-total{min-width:170px;padding:12px 15px;border-radius:12px;background:#f4f8f5;text-align:center}
+.progress-total strong{display:block;font-size:32px;line-height:1.15;color:var(--green)}
+.progress-total span,.progress-total small{display:block;font-size:10px;color:var(--muted);line-height:1.6}
+.catalog-failure{margin-top:12px;padding:10px 11px;border:1px solid #ead9b2;border-radius:9px;background:#fff8e9;color:#765a25;font-size:10px;line-height:1.7;overflow-wrap:anywhere}
+.progress-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.progress-chips span{padding:7px 10px;border:1px solid #dce7e1;border-radius:99px;background:#f7faf8;color:#4e6257;font-size:10px}
+.progress-chips b{color:#226744}
+.progress-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:13px}
+.progress-card{min-width:0;padding:12px;border:1px solid #e1e9e3;border-radius:11px;background:#fbfdfc}
+.progress-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.progress-card-head small{display:block;font-size:9px;color:#8a651e;font-weight:750}
+.progress-card-head b{display:block;margin-top:3px;font-size:12px;line-height:1.5;color:#263e32;overflow-wrap:anywhere}
+.progress-card-head strong{font-size:18px;color:var(--green);white-space:nowrap}
+.progress-bar{height:7px;margin:10px 0 8px;border-radius:99px;background:#e3ebe5;overflow:hidden}
+.progress-bar i{display:block;height:100%;border-radius:99px;background:var(--green)}
+.progress-card p{margin:0 0 7px;font-size:10px;line-height:1.65;color:#5b6d62}
+.progress-card a,.progress-row a{font-size:10px;color:var(--green);font-weight:700;text-decoration:none;white-space:nowrap}
+.progress-more-note{margin:10px 0 0;font-size:10px;color:var(--muted)}
+.progress-all{margin-top:14px;border-top:1px solid #e7ede9;padding-top:10px}
+.progress-all summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:12px;font-weight:800;color:var(--green)}
+.progress-all h3{margin:14px 0 7px;font-size:12px;color:#294d40}
+.progress-all-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.progress-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border:1px solid #e8eee9;border-radius:8px;background:#fff}
+.progress-row b{display:block;font-size:11px;line-height:1.5;color:#263e32;overflow-wrap:anywhere}
+.progress-row small{display:block;margin-top:2px;font-size:9px;line-height:1.55;color:#718077}
+@media(max-width:1100px){.progress-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:750px){
+ .catalog-progress{padding:14px}
+ .catalog-progress-head{display:block}
+ .progress-total{margin-top:12px;min-width:0}
+ .progress-grid,.progress-all-list{grid-template-columns:1fr}
+ .map-toolbar select{flex:1 1 100%;min-height:44px}
+ .filter-group{width:100%}
+ .filter-btn{flex:1 1 calc(50% - 5px);min-height:44px;padding:10px 8px;font-size:11px}
+ .course-tiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+ .course-check{min-height:48px;font-size:12px}
+ .course-check input[type=checkbox]{width:26px;height:26px}
+ .show-more-btn{display:block;width:100%;margin:8px 0 0}
+}
