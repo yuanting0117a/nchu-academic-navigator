@@ -132,6 +132,7 @@ body.future-mode .course input{accent-color:var(--gold)}
 <header>
 <h1>勾你修過的課，算畢業名稱</h1>
 <p class="lead">中興電機課程地圖。一門課只出現一次，勾一次就好，系統自動配對：你目前的課符合哪條路徑、未來補什麼會湊滿哪些、選定一條後哪些課有用哪些沒用。打開時全部空白，沒有預先勾任何課。</p>
+<p class="lead">主殼 Personal Life OS 已有「學業」模組（勾選存私人工作區、跨裝置同步、今日頁自動更新）；這一頁保留為公開展示／備援，勾選不會儲存，重新整理就清空。要保存進度請用主殼學業頁，或用下方「匯出摘要 JSON」下載備份。</p>
 </header>
 <main class="wrap">
 <div class="mini" aria-live="polite">
@@ -208,7 +209,7 @@ body.future-mode .course input{accent-color:var(--gold)}
 <h2>我已勾的課（已修／目前）</h2>
 <p class="sub" id="pickedEmpty">還沒勾任何課。從上面勾，或搜尋課名。點標籤可取消。</p>
 <div class="picked" id="picked"></div>
-<p><button class="btn" id="exportSummary" type="button">匯出摘要 JSON（給 Life OS 今日頁）</button> <span class="sub">只匯出你勾的課與路徑進度，下載到你的裝置，不會上傳。</span></p>
+<p><button class="btn" id="exportSummary" type="button">匯出摘要 JSON（給 Life OS 今日頁）</button> <span class="sub">只匯出你勾的課與路徑進度，下載到你的裝置，不會上傳；可匯入 Personal Life OS 今日頁（主殼學業頁則會自動同步，不需匯出）。</span></p>
 <h2>未來想修（試算）</h2>
 <p class="sub" id="plannedEmpty">還沒加入未來課程。切到「未來想修」模式勾假設課程，或點上方推薦的「＋未來」。這些不算進目前進度，只用來試算。</p>
 <div class="picked" id="planned"></div>
