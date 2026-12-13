@@ -127,12 +127,21 @@ body.future-mode .course input{accent-color:var(--gold)}
 .miss-chips button{min-height:42px;border:1.5px solid var(--gold);background:var(--surface);color:var(--ink);border-radius:99px;padding:4px 12px;cursor:pointer;font-weight:600}
 .change-row{border-top:1px solid var(--line);padding:8px 0;font-size:.95rem}
 .change-row .up{color:var(--green);font-weight:800}
+/* save / load */
+.save-panel{margin-top:12px}
+.save-panel h2{margin-top:0}
+.save-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.save-actions .btn{flex:1 1 160px}
+.btn.secondary{background:var(--surface);color:var(--green);border:1.5px solid var(--green)}
+.btn[hidden]{display:none}
+.save-code{width:100%;margin-top:6px;border:1.5px solid var(--line);border-radius:11px;padding:10px 11px;background:var(--surface);color:var(--ink);font:inherit;font-size:.92rem;resize:vertical;word-break:break-all}
+.save-status{margin:10px 0 0;font-weight:700;color:var(--green);min-height:1.6em}
+.save-status.err{color:var(--bad)}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style></head><body>
 <header>
 <h1>勾你修過的課，算畢業名稱</h1>
 <p class="lead">中興電機課程地圖。一門課只出現一次，勾一次就好，系統自動配對：你目前的課符合哪條路徑、未來補什麼會湊滿哪些、選定一條後哪些課有用哪些沒用。打開時全部空白，沒有預先勾任何課。</p>
-<p class="lead">主殼 Personal Life OS 已有「學業」模組（勾選存私人工作區、跨裝置同步、今日頁自動更新）；這一頁保留為公開展示／備援，勾選不會儲存，重新整理就清空。要保存進度請用主殼學業頁，或用下方「匯出摘要 JSON」下載備份。</p>
 </header>
 <main class="wrap">
 <div class="mini" aria-live="polite">
@@ -152,6 +161,26 @@ body.future-mode .course input{accent-color:var(--gold)}
 <div class="card"><b id="sBest" style="font-size:1.15rem;padding-top:4px">尚未形成</b><span>最接近的五大學程（畢業至少完成一個）</span></div>
 </div>
 <div class="verdict" id="verdict" aria-live="polite"></div>
+</section>
+
+<section class="panel save-panel" aria-label="儲存與載入勾選">
+<h2>儲存你的勾選</h2>
+<p class="sub" style="margin-bottom:0">勾選會自動存在這個瀏覽器，下次打開自動還原已修／目前、未來想修、目標路徑和手動加的課（只存在你的裝置，不上傳）。換裝置或備份可用下載儲存檔／複製儲存碼。載入會取代目前勾選（可復原一次）。</p>
+<p class="count" id="saveCounts" aria-live="polite"></p>
+<div class="save-actions">
+<button class="btn" id="saveDownload" type="button">下載儲存檔</button>
+<button class="btn secondary" id="saveCopy" type="button">複製儲存碼</button>
+<button class="btn secondary" id="saveLoadFile" type="button">載入儲存檔</button>
+<button class="btn secondary" id="saveUndo" type="button" hidden>復原上一步</button>
+<button class="btn secondary" id="saveClearAuto" type="button">清除自動儲存</button>
+</div>
+<input type="file" id="saveFile" accept=".json,.txt,application/json,text/plain" hidden aria-hidden="true" tabindex="-1">
+<label class="f" style="margin-top:12px">儲存碼（複製後存到記事；載入時貼回這裡）
+<textarea class="save-code" id="saveCode" rows="3" placeholder="按「複製儲存碼」會產生在這裡；要還原就把之前存的儲存碼貼進來，再按下方載入。" spellcheck="false"></textarea></label>
+<div class="save-actions">
+<button class="btn secondary" id="saveLoadCode" type="button">用儲存碼載入</button>
+</div>
+<p class="save-status" id="saveStatus" aria-live="polite"></p>
 </section>
 
 
@@ -209,7 +238,6 @@ body.future-mode .course input{accent-color:var(--gold)}
 <h2>我已勾的課（已修／目前）</h2>
 <p class="sub" id="pickedEmpty">還沒勾任何課。從上面勾，或搜尋課名。點標籤可取消。</p>
 <div class="picked" id="picked"></div>
-<p><button class="btn" id="exportSummary" type="button">匯出摘要 JSON（給 Life OS 今日頁）</button> <span class="sub">只匯出你勾的課與路徑進度，下載到你的裝置，不會上傳；可匯入 Personal Life OS 今日頁（主殼學業頁則會自動同步，不需匯出）。</span></p>
 <h2>未來想修（試算）</h2>
 <p class="sub" id="plannedEmpty">還沒加入未來課程。切到「未來想修」模式勾假設課程，或點上方推薦的「＋未來」。這些不算進目前進度，只用來試算。</p>
 <div class="picked" id="planned"></div>
@@ -250,7 +278,7 @@ body.future-mode .course input{accent-color:var(--gold)}
 <li><a href="https://oaa.nchu.edu.tw/zh-tw/unit-page-p.342/page-list.2147" target="_blank" rel="noopener">教務處跨域專長專區</a>：37 個目標依官方必修科目表（B 表）逐門收錄；<a href="https://oaa.nchu.edu.tw/zh-tw/unit-page-p.342/page-list.2162" target="_blank" rel="noopener">跨領域學分學程專區</a>：39 個學程依官方規劃表逐門收錄。官方掃描檔經轉錄校正，個別課名可能有誤差，正式認定以官方科目表為準。</li>
 <li>1151 電機系實際開課課程以「1151・年級必修／選修開課」標籤標示；開課必選修與畢業條件類別不同時，以畢業條件明細表類別計算（例如資料結構開課列必修、畢業條件算專業選修）。半導體元件、工程倫理等學分與明細表不同者，標籤旁有註記。</li>
 <li>同名課程合併為一門勾選；不同單位開設的同名課，認列資格（是否限本系／該系開設）以各單位規定與註冊組審核為準。院學士：<a href="https://ibpcanr.email.nchu.edu.tw/" target="_blank" rel="noopener">農資學院</a>、<a href="https://sites.google.com/email.nchu.edu.tw/ibpcs/首頁" target="_blank" rel="noopener">理學院</a>官方站；<a href="https://uibp.nchu.edu.tw/index.php" target="_blank" rel="noopener">校學士網站</a>。</li>
-<li>勾選只在本次開啟期間試算，不會儲存；重新整理就回到全部空白。本頁為規劃試算，正式畢業認定以入學學年度畢業條件、申請核准與系辦／註冊組審核為準。查開課時間與教師：<a href="https://onepiece.nchu.edu.tw/cofsys/plsql/crseqry_home" target="_blank" rel="noopener">官方課程查詢系統</a>。</li>
+<li>勾選會自動存在這個瀏覽器（localStorage），下次打開自動還原；清除瀏覽器資料或按「清除自動儲存」會回到全部空白。換裝置請用儲存檔／儲存碼備份。本頁為規劃試算，正式畢業認定以入學學年度畢業條件、申請核准與系辦／註冊組審核為準。查開課時間與教師：<a href="https://onepiece.nchu.edu.tw/cofsys/plsql/crseqry_home" target="_blank" rel="noopener">官方課程查詢系統</a>。</li>
 </ul>
 </footer>
 </main>
@@ -510,6 +538,7 @@ if(typeof document!=='undefined'){(function(){
   var checked=new Set(),planned=new Set();
   var filter='all',query='',limit=100;
   var editMode='now',targetId=null,showAllMatches=false,curPaths=null,targetPath=null;
+  var BASE_COUNT=DATA.courses.length,lastUndo=null;
   var listEl=document.getElementById('list'),countEl=document.getElementById('count'),moreEl=document.getElementById('more');
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
   function pct(v,t){return t?Math.min(100,Math.round(v/t*100)):0;}
@@ -609,6 +638,163 @@ if(typeof document!=='undefined'){(function(){
     document.getElementById('aName').value='';
     update();
   });
+  /* ---- 儲存／載入：下載檔案或複製儲存碼，下次載入還原 ---- */
+  function saveStatus(msg,isErr){
+    var s=document.getElementById('saveStatus');
+    s.textContent=msg;s.classList.toggle('err',!!isErr);
+  }
+  function entryOf(i){
+    return i>=BASE_COUNT?['m',i-BASE_COUNT]:['b',i,DATA.courses[i][0]];
+  }
+  function makeSnapshot(){
+    return {v:1,app:'nchu-course-map',savedAt:new Date().toISOString(),
+      checked:Array.from(checked).sort(function(a,b){return a-b;}).map(entryOf),
+      planned:Array.from(planned).sort(function(a,b){return a-b;}).map(entryOf),
+      targetId:targetId,editMode:editMode,
+      manual:DATA.courses.slice(BASE_COUNT).map(function(c){return [c[0],c[1],c[2],c[3]];})};
+  }
+  var LS_KEY='nchu-course-map-save-v1',autoReady=false;
+  function autoSave(){
+    if(!autoReady)return;
+    try{localStorage.setItem(LS_KEY,JSON.stringify(makeSnapshot()));}catch(e){}
+  }
+  function encodeCode(snap){
+    var json=JSON.stringify(snap);
+    var b64=btoa(unescape(encodeURIComponent(json)));
+    return 'NCHU1.'+b64.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+  function parseSnapshot(text){
+    var t=(text||'').trim();
+    if(!t)throw new Error('empty');
+    var json=t;
+    if(t.indexOf('NCHU1.')===0){
+      var b64=t.slice(6).replace(/-/g,'+').replace(/_/g,'/');
+      while(b64.length%4)b64+='=';
+      json=decodeURIComponent(escape(atob(b64)));
+    }
+    var snap=JSON.parse(json);
+    if(!snap||snap.app!=='nchu-course-map'||!Array.isArray(snap.checked)||!Array.isArray(snap.planned))throw new Error('bad');
+    return snap;
+  }
+  function applySnapshot(snap){
+    DATA.courses.length=BASE_COUNT;
+    var manualIdx=[];
+    (Array.isArray(snap.manual)?snap.manual:[]).forEach(function(m){
+      if(!Array.isArray(m)||typeof m[0]!=='string'||!m[0].trim())return;
+      var cr=Math.min(9,Math.max(0,parseFloat(m[1])||0));
+      var flags=parseInt(m[2],10);if(!(flags>0))flags=32;
+      DATA.courses.push([m[0],cr,flags,typeof m[3]==='string'&&m[3]?m[3]:'外系選修','手動加入',[],[]]);
+      manualIdx.push(DATA.courses.length-1);
+    });
+    function resolve(entry){
+      if(!Array.isArray(entry))return null;
+      if(entry[0]==='m'){
+        var mi=manualIdx[entry[1]];
+        return mi==null?null:mi;
+      }
+      if(entry[0]==='b'){
+        var i=entry[1],name=entry[2];
+        if(typeof i==='number'&&i>=0&&i<BASE_COUNT&&DATA.courses[i]&&DATA.courses[i][0]===name)return i;
+        for(var j=0;j<BASE_COUNT;j++)if(DATA.courses[j][0]===name)return j;
+      }
+      return null;
+    }
+    var skipped=0;
+    function fill(set,entries){
+      set.clear();
+      entries.forEach(function(e){
+        var i=resolve(e);
+        if(i==null)skipped++;else set.add(i);
+      });
+    }
+    fill(checked,snap.checked);
+    fill(planned,snap.planned);
+    targetId=PATH_DEFS.some(function(d){return d.id===snap.targetId;})?snap.targetId:null;
+    if(!targetId&&filter==='useful')setFilter('all');
+    setMode(snap.editMode==='future'?'future':'now');
+    update();
+    return skipped;
+  }
+  function loadSnapshot(snap,sourceLabel){
+    var before=makeSnapshot();
+    var skipped;
+    try{skipped=applySnapshot(snap);}catch(e){
+      saveStatus('載入失敗：儲存內容不完整，目前勾選沒有被改動。',true);return;
+    }
+    lastUndo=before;
+    document.getElementById('saveUndo').hidden=false;
+    var when=snap.savedAt?('（儲存於 '+new Date(snap.savedAt).toLocaleString('zh-TW')+'）'):'';
+    saveStatus('已'+sourceLabel+'還原：已修／目前 '+checked.size+' 門、未來想修 '+planned.size+' 門'+when
+      +(skipped?'；有 '+skipped+' 門在目前清單找不到，已略過。':'。'));
+  }
+  document.getElementById('saveDownload').addEventListener('click',function(){
+    var snap=makeSnapshot();
+    var blob=new Blob([JSON.stringify(snap,null,2)],{type:'application/json'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    var d=new Date(),pad=function(n){return (n<10?'0':'')+n;};
+    a.href=url;
+    a.download='中興課程地圖-儲存-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())+'.json';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},2000);
+    saveStatus('儲存檔已下載：已修／目前 '+checked.size+' 門、未來想修 '+planned.size+' 門。下次用「載入儲存檔」選這個檔案還原。');
+  });
+  document.getElementById('saveCopy').addEventListener('click',function(){
+    var code=encodeCode(makeSnapshot());
+    var box=document.getElementById('saveCode');
+    box.value=code;
+    function done(){saveStatus('儲存碼已複製（已修／目前 '+checked.size+' 門、未來想修 '+planned.size+' 門）。貼到記事存好，下次貼回上方框載入。');}
+    function fallback(){
+      box.focus();box.select();
+      var ok=false;
+      try{ok=document.execCommand('copy');}catch(e){}
+      if(ok)done();
+      else saveStatus('儲存碼已產生在上方框裡，請長按全選複製，存到記事。');
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(code).then(done,fallback);
+    }else fallback();
+  });
+  document.getElementById('saveLoadCode').addEventListener('click',function(){
+    var snap;
+    try{snap=parseSnapshot(document.getElementById('saveCode').value);}
+    catch(e){saveStatus('載入失敗：這不是有效的儲存碼，請確認有完整貼上（開頭是 NCHU1.）。目前勾選沒有被改動。',true);return;}
+    loadSnapshot(snap,'用儲存碼');
+  });
+  document.getElementById('saveLoadFile').addEventListener('click',function(){
+    document.getElementById('saveFile').click();
+  });
+  document.getElementById('saveFile').addEventListener('change',function(e){
+    var f=e.target.files&&e.target.files[0];
+    e.target.value='';
+    if(!f)return;
+    var reader=new FileReader();
+    reader.onload=function(){
+      var snap;
+      try{snap=parseSnapshot(String(reader.result||''));}
+      catch(err){saveStatus('載入失敗：這個檔案不是課程地圖的儲存檔。目前勾選沒有被改動。',true);return;}
+      loadSnapshot(snap,'用儲存檔');
+    };
+    reader.onerror=function(){saveStatus('載入失敗：讀不到這個檔案，請再試一次。',true);};
+    reader.readAsText(f);
+  });
+  document.getElementById('saveUndo').addEventListener('click',function(){
+    if(!lastUndo)return;
+    var cur=makeSnapshot();
+    applySnapshot(lastUndo);
+    lastUndo=cur;
+    saveStatus('已復原上一步：已修／目前 '+checked.size+' 門、未來想修 '+planned.size+' 門。再按一次可切回剛才的狀態。');
+  });
+  document.getElementById('saveClearAuto').addEventListener('click',function(){
+    try{localStorage.removeItem(LS_KEY);}catch(e){}
+    checked.clear();planned.clear();targetId=null;
+    DATA.courses.length=BASE_COUNT;
+    if(filter==='useful')setFilter('all');
+    setMode('now');
+    update();
+    try{localStorage.removeItem(LS_KEY);}catch(e){}
+    saveStatus('已清除自動儲存，回到全部空白。下次勾選會重新自動儲存。');
+  });
   /* progress rows */
   var catsEl=document.getElementById('cats');
   var rowUpdaters=[];
@@ -693,6 +879,7 @@ if(typeof document!=='undefined'){(function(){
     document.getElementById('modeNote').textContent=m==='future'
       ?'現在勾的是未來想修（試算）：不會算進目前進度，只看配對會怎麼變。取消勾選會把課移除。'
       :'現在勾的是已修／目前選課，會算進目前進度與配對。取消勾選會把課移除。';
+    if(typeof autoSave==='function')autoSave();
   }
   document.getElementById('modeNow').addEventListener('click',function(){setMode('now');});
   document.getElementById('modeFuture').addEventListener('click',function(){setMode('future');});
@@ -842,6 +1029,9 @@ if(typeof document!=='undefined'){(function(){
     var r=calc(checked),s=r.sums;
     var union=new Set(checked);planned.forEach(function(i){union.add(i);});
     var rTrial=calc(union);
+    document.getElementById('saveCounts').textContent='目前：已修／目前 '+checked.size+' 門、未來想修 '+planned.size+' 門'
+      +(targetId?'、已選目標路徑':'')+'。已自動儲存在此瀏覽器，下次打開還在。';
+    autoSave();
     document.getElementById('mCount').textContent=s.n;
     document.getElementById('mTotal').textContent=s.total+' / 128';
     document.getElementById('mGap').textContent=(s.total>=128?'總學分已達 128':'還差 '+(128-s.total)+' 學分')
@@ -933,23 +1123,15 @@ if(typeof document!=='undefined'){(function(){
     renderMatch(r,rTrial,union);
     renderList();
   }
-
-  /* 整合階段 2：匯出學業摘要 JSON，給 personal-life-os 今日頁匯入。只下載、不上傳。 */
-  document.getElementById('exportSummary').addEventListener('click',function(){
-    var r=calc(checked);
-    var paths=computePaths(r,checked).filter(function(p){return p.pct>0||p.id==='basic';})
-      .sort(function(a,b){return (b.complete-a.complete)||(b.pct-a.pct);}).slice(0,5)
-      .map(function(p){return {name:p.def.name,type:p.def.type,percent:p.pct,complete:p.complete,
-        missing_text:p.missText,missing_credits:Math.max(0,(p.target||0)-(p.cr||0))};});
-    var summary={schema:'nchu-course-summary',version:1,exported_at:new Date().toISOString(),
-      total_credits:r.sums.total,total_required:128,selected_course_count:checked.size,
-      selected_courses:Array.from(checked).sort(function(a,b){return a-b;}).map(function(i){
-        return {name:DATA.courses[i][0],credits:(DATA.courses[i][2]&64)?0:DATA.courses[i][1]};}),
-      closest_paths:paths};
-    var blob=new Blob([JSON.stringify(summary,null,2)],{type:'application/json'});
-    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
-    a.download='nchu-course-summary.json';a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
-  });
-  update();
+  (function restoreAuto(){
+    var restored=false;
+    try{
+      var raw=localStorage.getItem(LS_KEY);
+      if(raw){applySnapshot(parseSnapshot(raw));restored=true;}
+    }catch(e){}
+    autoReady=true;
+    update();
+    if(restored&&(checked.size||planned.size))saveStatus('已自動還原上次勾選：已修／目前 '+checked.size+' 門、未來想修 '+planned.size+' 門。');
+  })();
 })();}
 </script></body></html>
