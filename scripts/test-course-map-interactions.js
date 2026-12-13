@@ -6,7 +6,11 @@ const data = JSON.parse(fs.readFileSync("data/course-map/ee-undergraduate-114.js
 class MockElement {
   constructor(id = "") {
     this.id = id;
-    this.innerHTML = "";
+    this._innerHTML = "";
+    Object.defineProperty(this, "innerHTML", {
+      get() { return this._innerHTML; },
+      set(value) { this._innerHTML = value; this._cacheHTML = null; this._cache = {}; }
+    });
     this.textContent = "";
     this.value = "";
     this.dataset = {};
@@ -31,6 +35,8 @@ class MockElement {
     for (const fn of this.listeners[type] || []) fn({ target: this, stopPropagation: () => {}, ...event });
   }
   click() { this.dispatch("click"); }
+  insertAdjacentHTML(position, html) { this.innerHTML += html; }
+  querySelector() { return null; }
   querySelectorAll(selector) {
     const attr = selector === "[data-plan]" ? "plan" : selector === "[data-course]" ? "course" : selector === "[data-toggle-course]" ? "toggleCourse" : null;
     if (!attr) return [];
@@ -49,10 +55,10 @@ class MockElement {
     return this._cache[selector];
   }
 }
-const ids = ["searchCourse","planTiles","courseGroups","courseCount","detailBody","yearNotice","dataLoadStatus","admissionYear","importStatus","myCourseCount","myCourseCredits","showMyCourses","clearMyCourses"];
+const ids = ["searchCourse","planTiles","courseGroups","courseCount","detailBody","yearNotice","dataLoadStatus","admissionYear","importStatus","myCourseCount","myCourseCredits","showMyCourses","clearMyCourses","catalogProgress","departmentFilter","geCategoryFilter","geCourseGroups","geCourseCount","pathwayGroups"];
 const elements = Object.fromEntries(ids.map(id => [id, new MockElement(id)]));
 elements.admissionYear.value = "114";
-const filters = ["all","required","program","lab","project","external"].map(value => {
+const filters = ["all","required","program","lab","project","external","catalog-ee1151","catalog-domain","catalog-cross","catalog-credit"].map(value => {
   const el = new MockElement();
   el.dataset.filter = value;
   return el;
@@ -69,20 +75,30 @@ const window = {
 const context = {
   document, window, localStorageData: {}, localStorage: { getItem: key => context.localStorageData[key] || "[]", setItem: (key,value) => { context.localStorageData[key] = value; } },
   CustomEvent: class { constructor(type, options) { this.type = type; this.detail = options?.detail; } },
-  fetch: async () => ({ ok: true, json: async () => data }),
+  fetch: async url => {
+    const path = String(url).split("?")[0];
+    try {
+      const json = JSON.parse(fs.readFileSync(path, "utf8"));
+      return { ok: true, status: 200, json: async () => json };
+    } catch (e) {
+      return { ok: false, status: 404, json: async () => ({}) };
+    }
+  },
   console, Set, Map, Promise
 };
+vm.runInNewContext(fs.readFileSync("src/catalog-data.js", "utf8"), context);
 vm.runInNewContext(fs.readFileSync("src/course-map.js", "utf8"), context);
 const tick = () => new Promise(resolve => setImmediate(resolve));
 
 (async () => {
-  await tick();
+  for (let i = 0; i < 20; i++) await tick();
   assert(elements.dataLoadStatus.textContent.includes("資料載入成功"), "data should load");
   assert(elements.planTiles.querySelectorAll("[data-plan]").length === data.requirements.length, "all plan tiles should render");
   assert(elements.courseGroups.innerHTML.includes("本系電機學士班必修"), "course eligibility label should render");
-  assert(elements.courseGroups.querySelectorAll("[data-course]").length === data.courses.length, "all course tiles should render");
+  assert(elements.courseGroups.querySelectorAll("[data-course]").length === 240, "initial render should be capped at 240 cards for mobile performance");
   assert(elements.courseGroups.innerHTML.includes("本系電機學士班必修"), "course eligibility label should render");
-  assert(elements.courseCount.textContent === "69 / 69 項", "initial course count should be complete");
+  assert(elements.courseCount.textContent === "1113 / 1113 項", "initial course count should include catalog courses");
+  assert(elements.catalogProgress.innerHTML.includes("候選"), "catalog progress should render as unrecognized candidates");
   assert(elements.courseGroups.innerHTML.includes("本系電機學士班必修"), "course eligibility should be visible");
 
   const requiredPlan = elements.planTiles.querySelectorAll("[data-plan]").find(x => x.dataset.plan === "ee-required");
@@ -106,25 +122,25 @@ const tick = () => new Promise(resolve => setImmediate(resolve));
 
   elements.searchCourse.value = "微積分(一)";
   elements.searchCourse.dispatch("input");
-  assert(elements.courseCount.textContent === "1 / 69 項", "course search should filter the tile list");
+  assert(/^\d+ \/ 1113/.test(elements.courseCount.textContent) && !elements.courseCount.textContent.startsWith("1113"), "course search should filter the tile list");
 
   filters.find(x => x.dataset.filter === "required").click();
-  assert(elements.courseCount.textContent === "1 / 69 項", "category filter should combine with search");
+  assert(elements.courseCount.textContent.startsWith("1 / 1113"), "category filter should combine with search to the required calculus course");
   elements.searchCourse.value = "";
   elements.searchCourse.dispatch("input");
-  assert(elements.courseCount.textContent === "20 / 69 項", "required filter should show 20 courses");
+  assert(elements.courseCount.textContent.startsWith("20 / 1113"), "required filter should show 20 courses");
 
   elements.searchCourse.value = "";
   elements.searchCourse.dispatch("input");
   filters.find(x => x.dataset.filter === "all").click();
   const addButtons = elements.courseGroups.querySelectorAll("[data-toggle-course]");
-  addButtons.find(x => x.dataset.toggleCourse === "req-0").click();
-  addButtons.find(x => x.dataset.toggleCourse === "req-1").click();
+  addButtons.find(x => x.dataset.toggleCourse === "req-0").dispatch("change");
+  elements.courseGroups.querySelectorAll("[data-toggle-course]").find(x => x.dataset.toggleCourse === "req-1").dispatch("change");
   assert(elements.myCourseCount.textContent === "2 門", "multiple courses should be selectable");
   assert(elements.myCourseCredits.textContent.startsWith("6 學分"), "selected course credits should be summed");
   assert(context.localStorageData["nchu-my-courses-v1"].includes("req-0") && context.localStorageData["nchu-my-courses-v1"].includes("req-1"), "selected courses should persist");
   elements.showMyCourses.click();
-  assert(elements.courseCount.textContent === "2 / 69 項", "my-course filter should show selected courses only");
+  assert(elements.courseCount.textContent.startsWith("2 / 1113"), "my-course filter should show selected courses only");
   elements.showMyCourses.click();
   elements.admissionYear.value = "115";
   elements.admissionYear.dispatch("change");
@@ -132,8 +148,12 @@ const tick = () => new Promise(resolve => setImmediate(resolve));
   assert(elements.planTiles.innerHTML.includes("115適用性待確認"), "115 year status should be visible");
 
   window.dispatchEvent({type:"nchu-import-courses",detail:[{id:"external-test",name:"外系測試課",credits:2,dept:"資訊工程學系",externalSeats:"5",eligibilityStatus:"has-external-quota",group:"當期開課（官方匯入）",plans:[],status:"pending"}]});
-  assert(elements.courseGroups.innerHTML.includes("外系名額 5"), "external course quota should be visible");
   filters.find(x => x.dataset.filter === "external").click();
-  assert(elements.courseCount.textContent === "1 / 70 項", "external filter should show outside-department courses");
+  assert(elements.courseGroups.innerHTML.includes("外系名額 5"), "external course quota should be visible");
+  assert(elements.courseCount.textContent.startsWith("1 / 1114"), "external filter should show outside-department courses");
+  filters.find(x => x.dataset.filter === "catalog-domain").click();
+  assert(elements.courseCount.textContent.startsWith("781 / 1114"), "domain-module filter should show 781 catalog courses");
+  filters.find(x => x.dataset.filter === "catalog-ee1151").click();
+  assert(elements.courseCount.textContent.startsWith("46 / 1114"), "ee1151 filter should show 46 offerings");
   console.log("Course-map interaction smoke test passed: load, plan → courses, course → plans, search, filters, and admission-year warning.");
 })().catch(error => { console.error(error); process.exitCode = 1; });

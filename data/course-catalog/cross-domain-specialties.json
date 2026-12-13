@@ -1,0 +1,2064 @@
+{
+  "schemaVersion": "1.0",
+  "datasetId": "nchu-cross-domain-specialties",
+  "verifiedAt": "2026-12-13",
+  "title": "國立中興大學跨域專長（供外系學生修讀）",
+  "sources": [
+    {
+      "title": "教務處：開設跨域專長課程學系（供外系學生修讀）列表頁",
+      "url": "https://oaa.nchu.edu.tw/zh-tw/unit-page-p.342/page-detail.2155",
+      "type": "official-list",
+      "evidence": [
+        "41個跨域專長目標（含電機工程學系通訊／資訊／系統與控制／半導體四組）之名稱、學分數、修習資格與科目表PDF連結",
+        "水土保持學系重複列兩列",
+        "景觀與遊憩學士學位學程於列表頁作「景憩與遊憩」"
+      ]
+    },
+    {
+      "title": "國立中興大學跨域專長實施辦法（114.11.5第90次教務會議通過第9條）",
+      "url": "https://oaa.nchu.edu.tw/_run.php?work=down&file=e83359e3f470c0f671666e7e78119af357aa6710.pdf&name=L3-29國立中興大學跨域專長實施辦法（1141105）.pdf",
+      "type": "official-regulation",
+      "evidence": [
+        "第二條：總學分數以30學分為原則，最低28、最高32學分",
+        "修畢於畢業證書加註跨域專長名稱"
+      ]
+    },
+    {
+      "title": "各目標官方科目表PDF（見各program.sourceUrl）",
+      "url": "https://oaa.nchu.edu.tw/zh-tw/unit-page-p.342/page-detail.2155",
+      "type": "official-course-tables",
+      "evidence": [
+        "有文字層者以pdftotext逐門解析：森林學系林學組、昆蟲學系、化學系、機械工程學系、生命科學系",
+        "掃描檔中資管人工智慧、森林木材科學組、電機四組經逐頁目視轉錄並標transcriptionMethod",
+        "其餘掃描檔標pending-verification、courses為空，不推測課程"
+      ]
+    }
+  ],
+  "limitations": [
+    "先前targets.json列37個跨域專長目標，漏列電機工程學系四組；本資料依教務處列表頁補為41個目標。",
+    "化學系學分門檻列表頁（30）與科目表（32）不一致，已標partially-verified，待系辦／課務組確認。",
+    "30個目標之官方科目表為掃描檔且本環境無OCR工具，未逐門收錄（status=pending-verification）；勾選判斷僅適用已收錄課程之目標，未收錄者請查官方PDF。",
+    "課程名稱相同不代表可自動採計；與原系、雙主修、輔系或其他跨域專長重複者，依實施辦法第六條由跨域專長學系指定相關選修補足。",
+    "本資料僅供學業規劃參考，不取代教務處與各學系正式規定及審查結果。"
+  ],
+  "programs": [
+    {
+      "id": "cross-domain-01",
+      "name": "歷史學系",
+      "requiredCredits": 29,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/B13%20%E4%BF%AE%E8%A8%82%E8%B7%A8%E5%9F%9F%E5%B0%88%E9%95%B7%E7%A7%91%E7%9B%AE%E8%A1%A8B-%E6%AD%B7%E5%8F%B2%E7%B3%BB.pdf",
+      "offeringUnit": "歷史學系",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方科目表PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植；名稱與學分門檻已對教務處列表頁核實，課程明細請見sourceUrl官方PDF，待人工／OCR核實後補入。"
+    },
+    {
+      "id": "cross-domain-02",
+      "name": "台灣人文創新學士學位學程",
+      "requiredCredits": 28,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/1151%E5%8F%B0%E7%81%A3%E4%BA%BA%E6%96%87%E5%89%B5%E6%96%B0%E5%AD%B8%E5%A3%AB%E5%AD%B8%E4%BD%8D%E5%AD%B8%E7%A8%8BB%E8%A1%A8.pdf",
+      "offeringUnit": "台灣人文創新學士學位學程",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方科目表PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植；名稱與學分門檻已對教務處列表頁核實，課程明細請見sourceUrl官方PDF，待人工／OCR核實後補入。"
+    },
+    {
+      "id": "cross-domain-03",
+      "name": "外國語文學系",
+      "requiredCredits": 30,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/1151%E5%A4%96%E5%9C%8B%E8%AA%9E%E6%96%87%E5%AD%B8%E7%B3%BBB%E8%A1%A8.pdf",
+      "offeringUnit": "外國語文學系",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方科目表PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植；名稱與學分門檻已對教務處列表頁核實，課程明細請見sourceUrl官方PDF，待人工／OCR核實後補入。"
+    },
+    {
+      "id": "cross-domain-04",
+      "name": "中國文學系",
+      "requiredCredits": 32,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/1151%E4%B8%AD%E5%9C%8B%E5%A4%96%E6%96%87%E5%AD%B8%E7%B3%BBB%E8%A1%A8.pdf",
+      "offeringUnit": "中國文學系",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方科目表PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植；名稱與學分門檻已對教務處列表頁核實，課程明細請見sourceUrl官方PDF，待人工／OCR核實後補入。"
+    },
+    {
+      "id": "cross-domain-05",
+      "name": "景觀與遊憩學士學位學程",
+      "requiredCredits": 28,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/U30H-B%20%E8%B7%A8%E5%9F%9F%E8%AA%B2%E7%A8%8B.pdf",
+      "offeringUnit": "景觀與遊憩學士學位學程",
+      "eligibilityNote": "教務處列表頁作「景憩與遊憩學士學位學程」，疑為列表誤植；本資料採學程正式名稱並保留此註記待確認。",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方科目表PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植；名稱與學分門檻已對教務處列表頁核實，課程明細請見sourceUrl官方PDF，待人工／OCR核實後補入。"
+    },
+    {
+      "id": "cross-domain-06",
+      "name": "國際農企業學士學位學程",
+      "requiredCredits": 29,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/%E9%99%84%E4%BB%B6E.pdf",
+      "offeringUnit": "國際農企業學士學位學程",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方科目表PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植；名稱與學分門檻已對教務處列表頁核實，課程明細請見sourceUrl官方PDF，待人工／OCR核實後補入。"
+    },
+    {
+      "id": "cross-domain-07",
+      "name": "農藝學系",
+      "requiredCredits": 31,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/B31%20%E4%BF%AE%E8%A8%82%E8%B7%A8%E5%9F%9F%E5%B0%88%E9%95%B7%E7%A7%91%E7%9B%AE%E8%A1%A8B-%E8%BE%B2%E8%97%9D%E7%B3%BB.pdf",
+      "offeringUnit": "農藝學系",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方科目表PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植；名稱與學分門檻已對教務處列表頁核實，課程明細請見sourceUrl官方PDF，待人工／OCR核實後補入。"
+    },
+    {
+      "id": "cross-domain-08",
+      "name": "園藝學系",
+      "requiredCredits": 32,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/%E5%9C%92%E8%97%9D%E7%B3%BB%E8%B7%A8%E5%9F%9F%E5%B0%88%E9%95%B7(%E4%BE%9B%E5%A4%96%E7%B3%BB%E8%AA%B2%E7%A8%8B)(%E5%85%AC%E5%91%8A)114_12_22.pdf",
+      "offeringUnit": "園藝學系",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方科目表PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植；名稱與學分門檻已對教務處列表頁核實，課程明細請見sourceUrl官方PDF，待人工／OCR核實後補入。"
+    },
+    {
+      "id": "cross-domain-09",
+      "name": "森林學系林學組",
+      "requiredCredits": 29,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/%E5%85%AC%E5%91%8A-U33-B%20%E8%B7%A8%E5%9F%9F%E8%AA%B2%E7%A8%8B-113%E5%AD%B8%E5%B9%B4%E5%BA%A6%E7%AC%AC3%E6%AC%A1%E6%A0%A1%E8%AA%B2%E7%A8%8B.pdf",
+      "offeringUnit": "森林學系",
+      "status": "verified",
+      "applicableTo": "113學年度（含）以後申請之學生",
+      "transcriptionMethod": "official-pdf-text-layer",
+      "categories": [
+        {
+          "id": "required",
+          "name": "必修（編號1～3）",
+          "minCredits": 7,
+          "minCourses": 3,
+          "note": "編號1～3為必修。"
+        },
+        {
+          "id": "core-elective",
+          "name": "編號4～15課程",
+          "minCredits": 17,
+          "note": "編號4～15課程至少修17學分。"
+        },
+        {
+          "id": "elective",
+          "name": "其他選修（編號16～21）",
+          "minCredits": 0,
+          "note": "補足最低應修29學分；木材科學組學生不採計森林學、能高森林講座。"
+        }
+      ],
+      "courses": [
+        {
+          "id": "cross-domain-09-c01",
+          "name": "森林學",
+          "credits": 2,
+          "category": "required",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-09-c02",
+          "name": "樹木學",
+          "credits": 3,
+          "category": "required",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-09-c03",
+          "name": "森林經營學",
+          "credits": 2,
+          "category": "required",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-09-c04",
+          "name": "森林生態學",
+          "credits": 2,
+          "category": "core-elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-09-c05",
+          "name": "遺傳學",
+          "credits": 3,
+          "category": "core-elective",
+          "offeringUnit": "農資院",
+          "note": "限修必修之遺傳學（開課單位：農資院）"
+        },
+        {
+          "id": "cross-domain-09-c06",
+          "name": "森林環境學",
+          "credits": 2,
+          "category": "core-elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-09-c07",
+          "name": "育林學及實習",
+          "credits": 3,
+          "category": "core-elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-09-c08",
+          "name": "林木生理學",
+          "credits": 3,
+          "category": "core-elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-09-c09",
+          "name": "森林土壤學",
+          "credits": 2,
+          "category": "core-elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-09-c10",
+          "name": "能高森林講座",
+          "credits": 2,
+          "category": "core-elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-09-c11",
+          "name": "森林測計學",
+          "credits": 2,
+          "category": "core-elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-09-c12",
+          "name": "森林資源評價學",
+          "credits": 2,
+          "category": "core-elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-09-c13",
+          "name": "森林遙感探測學及實習",
+          "credits": 3,
+          "category": "core-elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-09-c14",
+          "name": "森林遊樂學",
+          "credits": 3,
+          "category": "core-elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-09-c15",
+          "name": "野生動物經營管理",
+          "credits": 3,
+          "category": "core-elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-09-c16",
+          "name": "竹林經營法",
+          "credits": 2,
+          "category": "elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-09-c17",
+          "name": "林業資料處理",
+          "credits": 2,
+          "category": "elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-09-c18",
+          "name": "造林應用與實習",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-09-c19",
+          "name": "林木分子遺傳與育種",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-09-c20",
+          "name": "森林生物多樣性",
+          "credits": 2,
+          "category": "elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-09-c21",
+          "name": "樹木學概論",
+          "credits": 2,
+          "category": "elective",
+          "offeringUnit": "森林學系"
+        }
+      ]
+    },
+    {
+      "id": "cross-domain-10",
+      "name": "森林學系木材科學組",
+      "requiredCredits": 30,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/%E5%85%AC%E5%91%8A-U33-B%20%E8%B7%A8%E5%9F%9F%E8%AA%B2%E7%A8%8B-113%E5%AD%B8%E5%B9%B4%E5%BA%A6%E7%AC%AC3%E6%AC%A1%E6%A0%A1%E8%AA%B2%E7%A8%8B.pdf",
+      "offeringUnit": "森林學系",
+      "status": "verified",
+      "applicableTo": "113學年度（含）以後申請之學生",
+      "transcriptionMethod": "visual-transcription-of-official-scanned-pdf",
+      "categories": [
+        {
+          "id": "required",
+          "name": "必修（編號1～3）",
+          "minCredits": 7,
+          "minCourses": 3,
+          "note": "編號1～3為必修。"
+        },
+        {
+          "id": "core-elective",
+          "name": "編號4～14課程",
+          "minCredits": 17,
+          "note": "編號4～14課程至少修17學分。"
+        },
+        {
+          "id": "elective",
+          "name": "其他選修（編號15～21）",
+          "minCredits": 0,
+          "note": "補足最低應修30學分；林學組學生不採計森林學、能高森林講座。"
+        }
+      ],
+      "courses": [
+        {
+          "id": "cross-domain-10-c01",
+          "name": "森林學",
+          "credits": 2,
+          "category": "required",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-10-c02",
+          "name": "木材物理及力學",
+          "credits": 2,
+          "category": "required",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-10-c03",
+          "name": "木材化學及實驗",
+          "credits": 3,
+          "category": "required",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-10-c04",
+          "name": "木材組織學",
+          "credits": 2,
+          "category": "core-elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-10-c05",
+          "name": "木材乾燥學及實驗",
+          "credits": 2,
+          "category": "core-elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-10-c06",
+          "name": "木質結構設計學",
+          "credits": 2,
+          "category": "core-elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-10-c07",
+          "name": "木材膠合劑學",
+          "credits": 2,
+          "category": "core-elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-10-c08",
+          "name": "木材塗料學",
+          "credits": 2,
+          "category": "core-elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-10-c09",
+          "name": "生物複合材料加工利用",
+          "credits": 2,
+          "category": "core-elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-10-c10",
+          "name": "能高森林講座",
+          "credits": 2,
+          "category": "core-elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-10-c11",
+          "name": "製漿學",
+          "credits": 2,
+          "category": "core-elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-10-c12",
+          "name": "造紙學",
+          "credits": 2,
+          "category": "core-elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-10-c13",
+          "name": "生質能源",
+          "credits": 2,
+          "category": "core-elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-10-c14",
+          "name": "生物材料保存與改質",
+          "credits": 2,
+          "category": "core-elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-10-c15",
+          "name": "木材劣化學",
+          "credits": 2,
+          "category": "elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-10-c16",
+          "name": "木材成分之生化特性與其生合成",
+          "credits": 2,
+          "category": "elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-10-c17",
+          "name": "木材鑑別與分級及實習",
+          "credits": 2,
+          "category": "elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-10-c18",
+          "name": "木質材料工程學",
+          "credits": 2,
+          "category": "elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-10-c19",
+          "name": "生質物熱電應用技術創意實作",
+          "credits": 2,
+          "category": "elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-10-c20",
+          "name": "環境材料設計",
+          "credits": 2,
+          "category": "elective",
+          "offeringUnit": "森林學系"
+        },
+        {
+          "id": "cross-domain-10-c21",
+          "name": "膠合設計",
+          "credits": 2,
+          "category": "elective",
+          "offeringUnit": "森林學系"
+        }
+      ]
+    },
+    {
+      "id": "cross-domain-11",
+      "name": "應用經濟學系",
+      "requiredCredits": 30,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/U34-B%20%E8%B7%A8%E5%9F%9F%E8%AA%B2%E7%A8%8B.pdf",
+      "offeringUnit": "應用經濟學系",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方科目表PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植；名稱與學分門檻已對教務處列表頁核實，課程明細請見sourceUrl官方PDF，待人工／OCR核實後補入。"
+    },
+    {
+      "id": "cross-domain-12",
+      "name": "植物病理學系",
+      "requiredCredits": 30,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/1152%E6%A4%8D%E7%89%A9%E7%97%85%E7%90%86%E5%AD%B8%E7%B3%BBB%E8%A1%A8.pdf",
+      "offeringUnit": "植物病理學系",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方科目表PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植；名稱與學分門檻已對教務處列表頁核實，課程明細請見sourceUrl官方PDF，待人工／OCR核實後補入。"
+    },
+    {
+      "id": "cross-domain-13",
+      "name": "昆蟲學系",
+      "requiredCredits": 28,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/B36%20%E4%BF%AE%E8%A8%82%E8%B7%A8%E5%9F%9F%E5%B0%88%E9%95%B7%E7%A7%91%E7%9B%AE%E8%A1%A8B-%E6%98%86%E8%9F%B2%E7%B3%BB.pdf",
+      "offeringUnit": "昆蟲學系",
+      "status": "verified",
+      "applicableTo": "113學年度（含）以後申請之學生",
+      "transcriptionMethod": "official-pdf-text-layer",
+      "categories": [
+        {
+          "id": "required",
+          "name": "必修",
+          "minCredits": 21
+        },
+        {
+          "id": "elective-group-1",
+          "name": "選修（3選1）第一組",
+          "minCourses": 1,
+          "minCredits": 2
+        },
+        {
+          "id": "elective-group-2",
+          "name": "選修（3選1）第二組",
+          "minCourses": 1,
+          "minCredits": 3
+        },
+        {
+          "id": "elective-group-3",
+          "name": "選修（3選1）第三組",
+          "minCourses": 1,
+          "minCredits": 2
+        },
+        {
+          "id": "elective-total",
+          "name": "選修合計",
+          "minCredits": 7,
+          "note": "必修21學分＋選修最低7學分，合計最低28學分。"
+        }
+      ],
+      "courses": [
+        {
+          "id": "cross-domain-13-c01",
+          "name": "普通昆蟲學",
+          "credits": 6,
+          "category": "required",
+          "offeringUnit": "昆蟲學系"
+        },
+        {
+          "id": "cross-domain-13-c02",
+          "name": "應用昆蟲學",
+          "credits": 6,
+          "category": "required",
+          "offeringUnit": "昆蟲學系"
+        },
+        {
+          "id": "cross-domain-13-c03",
+          "name": "昆蟲分類學",
+          "credits": 4,
+          "category": "required",
+          "offeringUnit": "昆蟲學系"
+        },
+        {
+          "id": "cross-domain-13-c04",
+          "name": "昆蟲生態學",
+          "credits": 2,
+          "category": "required",
+          "offeringUnit": "昆蟲學系"
+        },
+        {
+          "id": "cross-domain-13-c05",
+          "name": "昆蟲生理學",
+          "credits": 3,
+          "category": "required",
+          "offeringUnit": "昆蟲學系"
+        },
+        {
+          "id": "cross-domain-13-c06",
+          "name": "昆蟲產業概論",
+          "credits": 2,
+          "category": "elective-group-1",
+          "offeringUnit": "昆蟲學系"
+        },
+        {
+          "id": "cross-domain-13-c07",
+          "name": "昆蟲展示解說教育訓練",
+          "credits": 2,
+          "category": "elective-group-1",
+          "offeringUnit": "昆蟲學系"
+        },
+        {
+          "id": "cross-domain-13-c08",
+          "name": "蜂群管理學",
+          "credits": 2,
+          "category": "elective-group-1",
+          "offeringUnit": "昆蟲學系"
+        },
+        {
+          "id": "cross-domain-13-c09",
+          "name": "都市昆蟲學",
+          "credits": 3,
+          "category": "elective-group-2",
+          "offeringUnit": "昆蟲學系"
+        },
+        {
+          "id": "cross-domain-13-c10",
+          "name": "醫學昆蟲學",
+          "credits": 3,
+          "category": "elective-group-2",
+          "offeringUnit": "昆蟲學系"
+        },
+        {
+          "id": "cross-domain-13-c11",
+          "name": "寄生蟲學",
+          "credits": 3,
+          "category": "elective-group-2",
+          "offeringUnit": "昆蟲學系"
+        },
+        {
+          "id": "cross-domain-13-c12",
+          "name": "果樹害蟲管理技術實務",
+          "credits": 3,
+          "category": "elective-group-3",
+          "offeringUnit": "昆蟲學系"
+        },
+        {
+          "id": "cross-domain-13-c13",
+          "name": "作物蟲害診斷",
+          "credits": 2,
+          "category": "elective-group-3",
+          "offeringUnit": "昆蟲學系"
+        },
+        {
+          "id": "cross-domain-13-c14",
+          "name": "農藝作物害蟲管理",
+          "credits": 2,
+          "category": "elective-group-3",
+          "offeringUnit": "昆蟲學系"
+        }
+      ]
+    },
+    {
+      "id": "cross-domain-14",
+      "name": "水土保持學系",
+      "requiredCredits": 29,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/%E6%B0%B4%E4%BF%9D%E7%B3%BB%E8%B7%A8%E5%9F%9F%E5%B0%88%E9%95%B7(%E4%BE%9B%E5%A4%96%E7%B3%BB%E8%AA%B2%E7%A8%8B)(%E5%85%AC%E5%91%8A)114_12_22.pdf",
+      "offeringUnit": "水土保持學系",
+      "eligibilityNote": "教務處列表頁重複列出水土保持學系兩列（同名稱、同學分、同PDF），本資料只收錄一筆。",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方科目表PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植；名稱與學分門檻已對教務處列表頁核實，課程明細請見sourceUrl官方PDF，待人工／OCR核實後補入。"
+    },
+    {
+      "id": "cross-domain-15",
+      "name": "食品暨應用生物科技學系",
+      "requiredCredits": 30,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/B43%20%20%E4%BF%AE%E8%A8%82%E8%B7%A8%E5%9F%9F%E5%B0%88%E9%95%B7%E7%A7%91%E7%9B%AE%E8%A1%A8B-%E9%A3%9F%E7%94%9F%E7%B3%BB.pdf",
+      "offeringUnit": "食品暨應用生物科技學系",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方科目表PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植；名稱與學分門檻已對教務處列表頁核實，課程明細請見sourceUrl官方PDF，待人工／OCR核實後補入。"
+    },
+    {
+      "id": "cross-domain-16",
+      "name": "動物科學系遺傳生理組",
+      "requiredCredits": 31,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/B37%20%E4%BF%AE%E8%A8%82%E8%B7%A8%E5%9F%9F%E5%B0%88%E9%95%B7%E7%A7%91%E7%9B%AE%E8%A1%A8B-%E5%8B%95%E7%A7%91%E7%B3%BB.pdf",
+      "offeringUnit": "動物科學系",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方科目表PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植；名稱與學分門檻已對教務處列表頁核實，課程明細請見sourceUrl官方PDF，待人工／OCR核實後補入。"
+    },
+    {
+      "id": "cross-domain-17",
+      "name": "動物科學系資源管理組",
+      "requiredCredits": 31,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/B37%20%E4%BF%AE%E8%A8%82%E8%B7%A8%E5%9F%9F%E5%B0%88%E9%95%B7%E7%A7%91%E7%9B%AE%E8%A1%A8B-%E5%8B%95%E7%A7%91%E7%B3%BB.pdf",
+      "offeringUnit": "動物科學系",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方科目表PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植；名稱與學分門檻已對教務處列表頁核實，課程明細請見sourceUrl官方PDF，待人工／OCR核實後補入。"
+    },
+    {
+      "id": "cross-domain-18",
+      "name": "動物科學系產品加工利用組",
+      "requiredCredits": 32,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/B37%20%E4%BF%AE%E8%A8%82%E8%B7%A8%E5%9F%9F%E5%B0%88%E9%95%B7%E7%A7%91%E7%9B%AE%E8%A1%A8B-%E5%8B%95%E7%A7%91%E7%B3%BB.pdf",
+      "offeringUnit": "動物科學系",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方科目表PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植；名稱與學分門檻已對教務處列表頁核實，課程明細請見sourceUrl官方PDF，待人工／OCR核實後補入。"
+    },
+    {
+      "id": "cross-domain-19",
+      "name": "生物產業機電工程學系",
+      "requiredCredits": 30,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/1152%E7%94%9F%E7%89%A9%E7%94%A2%E6%A5%AD%E6%A9%9F%E9%9B%BB%E5%B7%A5%E7%A8%8B%E5%AD%B8%E7%B3%BBB%E8%A1%A8.pdf",
+      "offeringUnit": "生物產業機電工程學系",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方科目表PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植；名稱與學分門檻已對教務處列表頁核實，課程明細請見sourceUrl官方PDF，待人工／OCR核實後補入。"
+    },
+    {
+      "id": "cross-domain-20",
+      "name": "土壤環境科學系",
+      "requiredCredits": 30,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/1152%E5%9C%9F%E5%A3%A4%E7%92%B0%E5%A2%83%E7%A7%91%E5%AD%B8%E7%B3%BBB%E8%A1%A8.pdf",
+      "offeringUnit": "土壤環境科學系",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方科目表PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植；名稱與學分門檻已對教務處列表頁核實，課程明細請見sourceUrl官方PDF，待人工／OCR核實後補入。"
+    },
+    {
+      "id": "cross-domain-21",
+      "name": "化學系",
+      "requiredCredits": 30,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/B51%20%E4%BF%AE%E8%A8%82%E8%B7%A8%E5%9F%9F%E5%B0%88%E9%95%B7%E7%A7%91%E7%9B%AE%E8%A1%A8B-%E5%8C%96%E5%AD%B8%E7%B3%BB.pdf",
+      "offeringUnit": "化學系",
+      "status": "partially-verified",
+      "applicableTo": "108學年度（含）以後申請之學生",
+      "transcriptionMethod": "official-pdf-text-layer",
+      "categories": [
+        {
+          "id": "organic",
+          "name": "有機領域",
+          "minCourses": 2,
+          "note": "各領域必需選讀二門科目（科目表備註）。"
+        },
+        {
+          "id": "analytical",
+          "name": "分析領域",
+          "minCourses": 2,
+          "note": "各領域必需選讀二門科目（科目表備註）。"
+        },
+        {
+          "id": "physical",
+          "name": "物化領域",
+          "minCourses": 2,
+          "note": "各領域必需選讀二門科目（科目表備註）。"
+        },
+        {
+          "id": "inorganic",
+          "name": "無機領域",
+          "minCourses": 2,
+          "note": "各領域必需選讀二門科目（科目表備註）。"
+        },
+        {
+          "id": "biochemistry",
+          "name": "生化領域",
+          "minCourses": 2,
+          "note": "各領域必需選讀二門科目（科目表備註）。"
+        }
+      ],
+      "courses": [
+        {
+          "id": "cross-domain-21-c01",
+          "name": "有機化學(一)",
+          "credits": 4,
+          "category": "organic",
+          "offeringUnit": "化學系"
+        },
+        {
+          "id": "cross-domain-21-c02",
+          "name": "有機化學(二)",
+          "credits": 4,
+          "category": "organic",
+          "offeringUnit": "化學系"
+        },
+        {
+          "id": "cross-domain-21-c03",
+          "name": "分析化學(甲)",
+          "credits": 3,
+          "category": "analytical",
+          "offeringUnit": "化學系"
+        },
+        {
+          "id": "cross-domain-21-c04",
+          "name": "儀器分析(一)",
+          "credits": 3,
+          "category": "analytical",
+          "offeringUnit": "化學系"
+        },
+        {
+          "id": "cross-domain-21-c05",
+          "name": "儀器分析(二)",
+          "credits": 3,
+          "category": "analytical",
+          "offeringUnit": "化學系"
+        },
+        {
+          "id": "cross-domain-21-c06",
+          "name": "化學數學",
+          "credits": 3,
+          "category": "physical",
+          "offeringUnit": "化學系"
+        },
+        {
+          "id": "cross-domain-21-c07",
+          "name": "物理化學(一)",
+          "credits": 3,
+          "category": "physical",
+          "offeringUnit": "化學系"
+        },
+        {
+          "id": "cross-domain-21-c08",
+          "name": "物理化學(二)",
+          "credits": 3,
+          "category": "physical",
+          "offeringUnit": "化學系"
+        },
+        {
+          "id": "cross-domain-21-c09",
+          "name": "物理化學(三)",
+          "credits": 3,
+          "category": "physical",
+          "offeringUnit": "化學系"
+        },
+        {
+          "id": "cross-domain-21-c10",
+          "name": "群論在化學上的應用",
+          "credits": 3,
+          "category": "physical",
+          "offeringUnit": "化學系"
+        },
+        {
+          "id": "cross-domain-21-c11",
+          "name": "無機化學(一)",
+          "credits": 3,
+          "category": "inorganic",
+          "offeringUnit": "化學系"
+        },
+        {
+          "id": "cross-domain-21-c12",
+          "name": "無機化學(二)",
+          "credits": 3,
+          "category": "inorganic",
+          "offeringUnit": "化學系"
+        },
+        {
+          "id": "cross-domain-21-c13",
+          "name": "生物化學(一)",
+          "credits": 3,
+          "category": "biochemistry",
+          "offeringUnit": "化學系"
+        },
+        {
+          "id": "cross-domain-21-c14",
+          "name": "生物化學(二)",
+          "credits": 3,
+          "category": "biochemistry",
+          "offeringUnit": "化學系"
+        }
+      ],
+      "discrepancyNote": "教務處列表頁列學分數30，但科目表（B）載「本系跨域專長課程（32學分）」且總學分欄為32；requiredCredits暫採列表頁30，實際門檻待系辦／課務組確認。科目表另註各領域必需選讀二門科目。"
+    },
+    {
+      "id": "cross-domain-22",
+      "name": "應用數學系應用數學組",
+      "requiredCredits": 30,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/B53%20%E4%BF%AE%E8%A8%82%E8%B7%A8%E5%9F%9F%E5%B0%88%E9%95%B7%E7%A7%91%E7%9B%AE%E8%A1%A8B-%E6%87%89%E6%95%B8%E7%B3%BB.pdf",
+      "offeringUnit": "應用數學系",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方科目表PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植；名稱與學分門檻已對教務處列表頁核實，課程明細請見sourceUrl官方PDF，待人工／OCR核實後補入。"
+    },
+    {
+      "id": "cross-domain-23",
+      "name": "應用數學系數據科學與計算組",
+      "requiredCredits": 30,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/B53%20%E4%BF%AE%E8%A8%82%E8%B7%A8%E5%9F%9F%E5%B0%88%E9%95%B7%E7%A7%91%E7%9B%AE%E8%A1%A8B-%E6%87%89%E6%95%B8%E7%B3%BB.pdf",
+      "offeringUnit": "應用數學系",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方科目表PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植；名稱與學分門檻已對教務處列表頁核實，課程明細請見sourceUrl官方PDF，待人工／OCR核實後補入。"
+    },
+    {
+      "id": "cross-domain-24",
+      "name": "物理學系一般物理組",
+      "requiredCredits": 31,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/B54%20%E4%BF%AE%E8%A8%82%E8%B7%A8%E5%9F%9F%E5%B0%88%E9%95%B7%E7%A7%91%E7%9B%AE%E8%A1%A8B-%E7%89%A9%E7%90%86%E7%B3%BB.pdf",
+      "offeringUnit": "物理學系",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方科目表PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植；名稱與學分門檻已對教務處列表頁核實，課程明細請見sourceUrl官方PDF，待人工／OCR核實後補入。"
+    },
+    {
+      "id": "cross-domain-25",
+      "name": "物理學系光電物理組",
+      "requiredCredits": 31,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/B54%20%E4%BF%AE%E8%A8%82%E8%B7%A8%E5%9F%9F%E5%B0%88%E9%95%B7%E7%A7%91%E7%9B%AE%E8%A1%A8B-%E7%89%A9%E7%90%86%E7%B3%BB.pdf",
+      "offeringUnit": "物理學系",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方科目表PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植；名稱與學分門檻已對教務處列表頁核實，課程明細請見sourceUrl官方PDF，待人工／OCR核實後補入。"
+    },
+    {
+      "id": "cross-domain-26",
+      "name": "機械工程學系",
+      "requiredCredits": 30,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/B61%20%E4%BF%AE%E8%A8%82%E8%B7%A8%E5%9F%9F%E5%B0%88%E9%95%B7%E7%A7%91%E7%9B%AE%E8%A1%A8B-%E6%A9%9F%E6%A2%B0%E7%B3%BB.pdf",
+      "offeringUnit": "機械工程學系",
+      "status": "verified",
+      "applicableTo": "113學年度（含）以後申請之學生",
+      "transcriptionMethod": "official-pdf-text-layer",
+      "categories": [
+        {
+          "id": "elective",
+          "name": "選修",
+          "minCredits": 30,
+          "note": "表列15門各3學分，最低應修30學分；學生可依修課成績證明抵免至多9學分。"
+        }
+      ],
+      "courses": [
+        {
+          "id": "cross-domain-26-c01",
+          "name": "工程數學(一)",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "機械工程學系"
+        },
+        {
+          "id": "cross-domain-26-c02",
+          "name": "工程數學(二)",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "機械工程學系"
+        },
+        {
+          "id": "cross-domain-26-c03",
+          "name": "機械設計原理",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "機械工程學系"
+        },
+        {
+          "id": "cross-domain-26-c04",
+          "name": "靜力學",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "機械工程學系"
+        },
+        {
+          "id": "cross-domain-26-c05",
+          "name": "動力學",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "機械工程學系"
+        },
+        {
+          "id": "cross-domain-26-c06",
+          "name": "材料力學",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "機械工程學系"
+        },
+        {
+          "id": "cross-domain-26-c07",
+          "name": "機動學",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "機械工程學系"
+        },
+        {
+          "id": "cross-domain-26-c08",
+          "name": "熱力學",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "機械工程學系"
+        },
+        {
+          "id": "cross-domain-26-c09",
+          "name": "流體力學",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "機械工程學系"
+        },
+        {
+          "id": "cross-domain-26-c10",
+          "name": "熱傳學",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "機械工程學系"
+        },
+        {
+          "id": "cross-domain-26-c11",
+          "name": "電路學",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "機械工程學系"
+        },
+        {
+          "id": "cross-domain-26-c12",
+          "name": "自動控制",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "機械工程學系"
+        },
+        {
+          "id": "cross-domain-26-c13",
+          "name": "電子學",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "機械工程學系"
+        },
+        {
+          "id": "cross-domain-26-c14",
+          "name": "機械材料",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "機械工程學系"
+        },
+        {
+          "id": "cross-domain-26-c15",
+          "name": "機械製造",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "機械工程學系"
+        }
+      ]
+    },
+    {
+      "id": "cross-domain-27",
+      "name": "環境工程學系綠色製造暨循環經濟",
+      "requiredCredits": 30,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/24_%E7%92%B0%E5%B7%A5113_10_9.pdf",
+      "offeringUnit": "環境工程學系",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方科目表PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植；名稱與學分門檻已對教務處列表頁核實，課程明細請見sourceUrl官方PDF，待人工／OCR核實後補入。"
+    },
+    {
+      "id": "cross-domain-28",
+      "name": "材料科學與工程學系",
+      "requiredCredits": 30,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/B66%20%20%E4%BF%AE%E8%A8%82%E8%B7%A8%E5%9F%9F%E5%B0%88%E9%95%B7%E7%A7%91%E7%9B%AE%E8%A1%A8B-%E6%9D%90%E6%96%99%E7%B3%BB.pdf",
+      "offeringUnit": "材料科學與工程學系",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方科目表PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植；名稱與學分門檻已對教務處列表頁核實，課程明細請見sourceUrl官方PDF，待人工／OCR核實後補入。"
+    },
+    {
+      "id": "cross-domain-29",
+      "name": "土木工程學系",
+      "requiredCredits": 31,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/%E5%9C%9F%E6%9C%A8%E7%B3%BB-%E5%B0%88%E9%95%B7%E8%AA%B2%E7%A8%8B(114_07%E5%85%AC%E5%91%8A%EF%BC%8C113-2-4).pdf",
+      "offeringUnit": "土木工程學系",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方科目表PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植；名稱與學分門檻已對教務處列表頁核實，課程明細請見sourceUrl官方PDF，待人工／OCR核實後補入。"
+    },
+    {
+      "id": "cross-domain-30",
+      "name": "化學工程學系",
+      "requiredCredits": 30,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/Z3-B%20%E5%8C%96%E5%AD%B8%E5%B7%A5%E7%A8%8B%E5%AD%B8%E7%B3%BB(1).pdf",
+      "offeringUnit": "化學工程學系",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方科目表PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植；名稱與學分門檻已對教務處列表頁核實，課程明細請見sourceUrl官方PDF，待人工／OCR核實後補入。"
+    },
+    {
+      "id": "cross-domain-31",
+      "name": "生命科學系",
+      "requiredCredits": 30,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/B52%20%E4%BF%AE%E8%A8%82%E8%B7%A8%E5%9F%9F%E5%B0%88%E9%95%B7%E7%A7%91%E7%9B%AE%E8%A1%A8B-%E7%94%9F%E7%A7%91%E7%B3%BB.pdf",
+      "offeringUnit": "生命科學系",
+      "status": "verified",
+      "applicableTo": "113學年度（含）以後申請之學生（科目表另含109-112學年度版本，見alternateVersions）",
+      "transcriptionMethod": "official-pdf-text-layer",
+      "categories": [
+        {
+          "id": "required",
+          "name": "必修",
+          "minCredits": 3,
+          "minCourses": 1,
+          "note": "普通生物學為本系開設普通生物學(一)～(四)、普通生物學、EMI普通生物學任選一門3學分。"
+        },
+        {
+          "id": "elective-1",
+          "name": "選修(一)",
+          "minCourses": 1,
+          "note": "以下科目至少任選1門。"
+        },
+        {
+          "id": "elective-2",
+          "name": "選修(二)",
+          "minCourses": 4,
+          "note": "以下科目至少任選4門。"
+        },
+        {
+          "id": "lab-elective",
+          "name": "實驗／實作選修",
+          "minCourses": 1,
+          "note": "以下科目至少任選1門；最低應修30學分（含必修3學分），與原系應修課程重複者由選修課程補足。"
+        }
+      ],
+      "courses": [
+        {
+          "id": "cross-domain-31-c01",
+          "name": "普通生物學",
+          "credits": 3,
+          "category": "required",
+          "offeringUnit": "生命科學系"
+        },
+        {
+          "id": "cross-domain-31-c02",
+          "name": "生物統計學／生物統計學與實習",
+          "credits": null,
+          "category": "elective-1",
+          "offeringUnit": "生命科學系",
+          "creditsOptions": [
+            2,
+            3
+          ],
+          "note": "科目表學分欄作「2或3」。"
+        },
+        {
+          "id": "cross-domain-31-c03",
+          "name": "遺傳學",
+          "credits": 3,
+          "category": "elective-1",
+          "offeringUnit": "生命科學系"
+        },
+        {
+          "id": "cross-domain-31-c04",
+          "name": "生物化學",
+          "credits": 6,
+          "category": "elective-1",
+          "offeringUnit": "生命科學系",
+          "note": "全學年課。"
+        },
+        {
+          "id": "cross-domain-31-c05",
+          "name": "生態學",
+          "credits": 3,
+          "category": "elective-2",
+          "offeringUnit": "生命科學系"
+        },
+        {
+          "id": "cross-domain-31-c06",
+          "name": "演化學",
+          "credits": 3,
+          "category": "elective-2",
+          "offeringUnit": "生命科學系"
+        },
+        {
+          "id": "cross-domain-31-c07",
+          "name": "動物生理學",
+          "credits": 3,
+          "category": "elective-2",
+          "offeringUnit": "生命科學系"
+        },
+        {
+          "id": "cross-domain-31-c08",
+          "name": "植物生理學",
+          "credits": 3,
+          "category": "elective-2",
+          "offeringUnit": "生命科學系"
+        },
+        {
+          "id": "cross-domain-31-c09",
+          "name": "細胞生物學",
+          "credits": 3,
+          "category": "elective-2",
+          "offeringUnit": "生命科學系"
+        },
+        {
+          "id": "cross-domain-31-c10",
+          "name": "分子生物學",
+          "credits": 4,
+          "category": "elective-2",
+          "offeringUnit": "生命科學系"
+        },
+        {
+          "id": "cross-domain-31-c11",
+          "name": "微生物學",
+          "credits": 3,
+          "category": "elective-2",
+          "offeringUnit": "生命科學系"
+        },
+        {
+          "id": "cross-domain-31-c12",
+          "name": "生物技術",
+          "credits": 3,
+          "category": "elective-2",
+          "offeringUnit": "生命科學系"
+        },
+        {
+          "id": "cross-domain-31-c13",
+          "name": "生態學實驗",
+          "credits": 2,
+          "category": "lab-elective",
+          "offeringUnit": "生命科學系"
+        },
+        {
+          "id": "cross-domain-31-c14",
+          "name": "生物化學實驗",
+          "credits": 2,
+          "category": "lab-elective",
+          "offeringUnit": "生命科學系"
+        },
+        {
+          "id": "cross-domain-31-c15",
+          "name": "植物組織培養及實驗",
+          "credits": 3,
+          "category": "lab-elective",
+          "offeringUnit": "生命科學系"
+        },
+        {
+          "id": "cross-domain-31-c16",
+          "name": "微生物學操作技術",
+          "credits": 2,
+          "category": "lab-elective",
+          "offeringUnit": "生命科學系"
+        },
+        {
+          "id": "cross-domain-31-c17",
+          "name": "植物生理學實驗",
+          "credits": 1,
+          "category": "lab-elective",
+          "offeringUnit": "生命科學系"
+        },
+        {
+          "id": "cross-domain-31-c18",
+          "name": "動物生理學實驗",
+          "credits": 1,
+          "category": "lab-elective",
+          "offeringUnit": "生命科學系"
+        },
+        {
+          "id": "cross-domain-31-c19",
+          "name": "專題研究",
+          "credits": 2,
+          "category": "lab-elective",
+          "offeringUnit": "生命科學系",
+          "note": "全學年課。"
+        },
+        {
+          "id": "cross-domain-31-c20",
+          "name": "畢業論文",
+          "credits": 3,
+          "category": "lab-elective",
+          "offeringUnit": "生命科學系",
+          "note": "全學年課。"
+        }
+      ],
+      "alternateVersions": [
+        {
+          "applicable": "109-112學年度申請之學生",
+          "note": "必修：生命科學／普通生物學3、生物化學6（全）、生物統計學／生物統計學與實習2或3、遺傳學3（最低應修30學分，含必修14或15學分）；選修至少任選4門：生態學3、分子生物學4、動物生理學3、植物生理學3、細胞生物學3、演化學3、微生物學3、生物技術3；實驗選修至少任選2門：生物化學實驗2、植物組織培養及實驗3、微生物學操作技術2、植物生理學實驗1、動物生理學實驗1、生態學實驗1或2。開課單位均為生命科學系。"
+        }
+      ]
+    },
+    {
+      "id": "cross-domain-32",
+      "name": "財務金融學系",
+      "requiredCredits": 30,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/U21-B%20%E8%B7%A8%E5%9F%9F%E8%AA%B2%E7%A8%8B.pdf",
+      "offeringUnit": "財務金融學系",
+      "eligibilityNote": "需修習基礎學科，歷年累計名次在該系（學位學程）百分之十以內，以大二生為佳（教務處列表頁）。",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方科目表PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植；名稱與學分門檻已對教務處列表頁核實，課程明細請見sourceUrl官方PDF，待人工／OCR核實後補入。"
+    },
+    {
+      "id": "cross-domain-33",
+      "name": "企業管理學系",
+      "requiredCredits": 30,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/B23%20%E4%BF%AE%E8%A8%82%E8%B7%A8%E5%9F%9F%E5%B0%88%E9%95%B7%E7%A7%91%E7%9B%AE%E8%A1%A8B-%E4%BC%81%E7%AE%A1%E7%B3%BB.pdf",
+      "offeringUnit": "企業管理學系",
+      "eligibilityNote": "需前一學期學業成績在該班排名前百分之十以內（教務處列表頁）。",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方科目表PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植；名稱與學分門檻已對教務處列表頁核實，課程明細請見sourceUrl官方PDF，待人工／OCR核實後補入。"
+    },
+    {
+      "id": "cross-domain-34",
+      "name": "資訊管理學系人工智慧",
+      "requiredCredits": 30,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/1151%E8%B3%87%E8%A8%8A%E7%AE%A1%E7%90%86%E5%AD%B8%E7%B3%BB_%E4%BA%BA%E5%B7%A5%E6%99%BA%E6%85%A7B%E8%A1%A8.pdf",
+      "offeringUnit": "資訊管理學系",
+      "eligibilityNote": "前一學年學業成績名次在該班級前百分之三十以內（教務處列表頁）。",
+      "status": "verified",
+      "applicableTo": "115學年度（含）以後申請之外系學生（學士班；科目表另含113學年度版，見alternateVersions）",
+      "transcriptionMethod": "visual-transcription-of-official-scanned-pdf",
+      "categories": [
+        {
+          "id": "core-required",
+          "name": "基礎核心必修（編號1～8）",
+          "minCredits": 21,
+          "note": "基礎核心必修21學分；不足21學分者可修選修課程補足，多修的必修課程學分可列入選修學分。"
+        },
+        {
+          "id": "elective",
+          "name": "選修（編號9～21）",
+          "minCredits": 9,
+          "note": "至少修習本表30學分，不包括原系應修習之相同科目；另須通過大學程式能力檢定（CPE）解題數「一次二題」或修習通過「高等程式設計與實作」。"
+        }
+      ],
+      "courses": [
+        {
+          "id": "cross-domain-34-c01",
+          "name": "資訊管理導論",
+          "credits": 3,
+          "category": "core-required",
+          "offeringUnit": "資訊管理學系"
+        },
+        {
+          "id": "cross-domain-34-c02",
+          "name": "程式設計及實習",
+          "credits": 4,
+          "category": "core-required",
+          "offeringUnit": "資訊管理學系"
+        },
+        {
+          "id": "cross-domain-34-c03",
+          "name": "物件導向程式設計及實習",
+          "credits": 4,
+          "category": "core-required",
+          "offeringUnit": "資訊管理學系"
+        },
+        {
+          "id": "cross-domain-34-c04",
+          "name": "資料庫管理系統",
+          "credits": 3,
+          "category": "core-required",
+          "offeringUnit": "資訊管理學系"
+        },
+        {
+          "id": "cross-domain-34-c05",
+          "name": "資料結構及實習",
+          "credits": 4,
+          "category": "core-required",
+          "offeringUnit": "資訊管理學系"
+        },
+        {
+          "id": "cross-domain-34-c06",
+          "name": "系統分析與設計",
+          "credits": 3,
+          "category": "core-required",
+          "offeringUnit": "資訊管理學系"
+        },
+        {
+          "id": "cross-domain-34-c07",
+          "name": "管理數學",
+          "credits": 3,
+          "category": "core-required",
+          "offeringUnit": "資訊管理學系"
+        },
+        {
+          "id": "cross-domain-34-c08",
+          "name": "演算法",
+          "credits": 3,
+          "category": "core-required",
+          "offeringUnit": "資訊管理學系"
+        },
+        {
+          "id": "cross-domain-34-c09",
+          "name": "資料探勘概論",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "資訊管理學系"
+        },
+        {
+          "id": "cross-domain-34-c10",
+          "name": "人工智慧概論",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "資訊管理學系"
+        },
+        {
+          "id": "cross-domain-34-c11",
+          "name": "深度學習概論",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "資訊管理學系"
+        },
+        {
+          "id": "cross-domain-34-c12",
+          "name": "網際網路系統設計",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "資訊管理學系"
+        },
+        {
+          "id": "cross-domain-34-c13",
+          "name": "人工智慧多媒體資訊安全概論",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "資訊管理學系"
+        },
+        {
+          "id": "cross-domain-34-c14",
+          "name": "AI與智慧醫療",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "資訊管理學系"
+        },
+        {
+          "id": "cross-domain-34-c15",
+          "name": "人工智慧發展策略",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "資訊管理學系"
+        },
+        {
+          "id": "cross-domain-34-c16",
+          "name": "大數據分析與應用",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "資訊管理學系"
+        },
+        {
+          "id": "cross-domain-34-c17",
+          "name": "資料科學",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "資訊管理學系"
+        },
+        {
+          "id": "cross-domain-34-c18",
+          "name": "自然語言處理",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "資訊管理學系"
+        },
+        {
+          "id": "cross-domain-34-c19",
+          "name": "影像處理",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "資訊管理學系"
+        },
+        {
+          "id": "cross-domain-34-c20",
+          "name": "高等程式設計與實作",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "資訊管理學系"
+        },
+        {
+          "id": "cross-domain-34-c21",
+          "name": "機器學習",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "資訊管理學系"
+        }
+      ],
+      "alternateVersions": [
+        {
+          "applicable": "113學年度（含）以後申請之外系學生",
+          "note": "基礎核心必修（編號1～9，各3學分，至少21學分）：程式設計、物件導向程式設計、資料庫管理系統、資料結構、系統分析與設計、資料探勘概論、人工智慧概論、深度學習概論、網際網路系統設計；選修9學分（編號10～18，各3學分）：人工智慧多媒體資訊安全概論、AI與智慧醫療、人工智慧發展策略、大數據分析與應用、資料科學、自然語言處理、影像處理、高等程式設計與實作、機器學習。開課單位均為資管系；CPE／高等程式設計與實作條件同115版。"
+        }
+      ]
+    },
+    {
+      "id": "cross-domain-35",
+      "name": "行銷學系",
+      "requiredCredits": 30,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/33_%E8%A1%8C%E9%8A%B7%E7%B3%BB-%E5%B0%88%E9%95%B7%E8%AA%B2%E7%A8%8B(114_07%E5%85%AC%E5%91%8A%EF%BC%8C113-2-3).pdf",
+      "offeringUnit": "行銷學系",
+      "eligibilityNote": "已修習本系跨域專長課程必修科目表列之2門課程以上，且分數均達80分以上者（教務處列表頁）。",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方科目表PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植；名稱與學分門檻已對教務處列表頁核實，課程明細請見sourceUrl官方PDF，待人工／OCR核實後補入。"
+    },
+    {
+      "id": "cross-domain-36",
+      "name": "會計學系",
+      "requiredCredits": 30,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/1151%E6%9C%83%E8%A8%88%E5%AD%B8%E7%B3%BBB%E8%A1%A8.pdf",
+      "offeringUnit": "會計學系",
+      "eligibilityNote": "前一學年學業平均成績須在本班排名前20%以內；每學年核准名額以五名為上限（教務處列表頁）。",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方科目表PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植；名稱與學分門檻已對教務處列表頁核實，課程明細請見sourceUrl官方PDF，待人工／OCR核實後補入。"
+    },
+    {
+      "id": "cross-domain-37",
+      "name": "電機工程學系通訊組",
+      "requiredCredits": 30,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/36_%E9%9B%BB%E6%A9%9F%E7%B3%BB-%E5%B0%88%E9%95%B7%E8%AA%B2%E7%A8%8B(114_07%E5%85%AC%E5%91%8A%EF%BC%8C113-2-4).pdf",
+      "offeringUnit": "電機工程學系",
+      "eligibilityNote": "歷年學業成績總平均八十分以上，或學業成績累計名次在該系（學位學程）該班級前百分之十以內（教務處列表頁，電機系四組共同資格）。",
+      "status": "verified",
+      "applicableTo": "113學年度（含）以後申請之學生",
+      "transcriptionMethod": "visual-transcription-of-official-scanned-pdf",
+      "categories": [
+        {
+          "id": "required",
+          "name": "必修",
+          "minCredits": 15,
+          "minCourses": 5
+        },
+        {
+          "id": "elective",
+          "name": "選修",
+          "minCredits": 15,
+          "minCourses": 5,
+          "note": "以下11門至少選5門。"
+        }
+      ],
+      "courses": [
+        {
+          "id": "cross-domain-37-c01",
+          "name": "工程數學一",
+          "credits": 3,
+          "category": "required",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-37-c02",
+          "name": "工程數學三",
+          "credits": 3,
+          "category": "required",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-37-c03",
+          "name": "信號與系統",
+          "credits": 3,
+          "category": "required",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-37-c04",
+          "name": "通訊系統",
+          "credits": 3,
+          "category": "required",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-37-c05",
+          "name": "數位訊號處理",
+          "credits": 3,
+          "category": "required",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-37-c06",
+          "name": "電子學一",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-37-c07",
+          "name": "電子學二",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-37-c08",
+          "name": "電路學一",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-37-c09",
+          "name": "電路學二",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-37-c10",
+          "name": "電磁學一",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-37-c11",
+          "name": "電磁學二",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-37-c12",
+          "name": "工程數學二",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-37-c13",
+          "name": "工程數學四",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-37-c14",
+          "name": "通訊理論",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-37-c15",
+          "name": "計算機程式設計",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-37-c16",
+          "name": "交換電路與邏輯設計",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        }
+      ]
+    },
+    {
+      "id": "cross-domain-38",
+      "name": "電機工程學系資訊組",
+      "requiredCredits": 30,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/36_%E9%9B%BB%E6%A9%9F%E7%B3%BB-%E5%B0%88%E9%95%B7%E8%AA%B2%E7%A8%8B(114_07%E5%85%AC%E5%91%8A%EF%BC%8C113-2-4).pdf",
+      "offeringUnit": "電機工程學系",
+      "eligibilityNote": "歷年學業成績總平均八十分以上，或學業成績累計名次在該系（學位學程）該班級前百分之十以內（教務處列表頁，電機系四組共同資格）。",
+      "status": "verified",
+      "applicableTo": "113學年度（含）以後申請之學生",
+      "transcriptionMethod": "visual-transcription-of-official-scanned-pdf",
+      "categories": [
+        {
+          "id": "required",
+          "name": "必修",
+          "minCredits": 18,
+          "minCourses": 6
+        },
+        {
+          "id": "elective",
+          "name": "選修",
+          "minCredits": 12,
+          "minCourses": 4,
+          "note": "以下8門至少選4門。"
+        }
+      ],
+      "courses": [
+        {
+          "id": "cross-domain-38-c01",
+          "name": "工程數學一",
+          "credits": 3,
+          "category": "required",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-38-c02",
+          "name": "工程數學三",
+          "credits": 3,
+          "category": "required",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-38-c03",
+          "name": "資料結構",
+          "credits": 3,
+          "category": "required",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-38-c04",
+          "name": "計算機組織",
+          "credits": 3,
+          "category": "required",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-38-c05",
+          "name": "作業系統",
+          "credits": 3,
+          "category": "required",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-38-c06",
+          "name": "微處理機",
+          "credits": 3,
+          "category": "required",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-38-c07",
+          "name": "電子學一",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-38-c08",
+          "name": "電路學一",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-38-c09",
+          "name": "工程數學二",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-38-c10",
+          "name": "工程數學四",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-38-c11",
+          "name": "交換電路與邏輯設計",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-38-c12",
+          "name": "計算機程式設計",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-38-c13",
+          "name": "信號與系統",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-38-c14",
+          "name": "數位訊號處理",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        }
+      ]
+    },
+    {
+      "id": "cross-domain-39",
+      "name": "電機工程學系系統與控制組",
+      "requiredCredits": 30,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/36_%E9%9B%BB%E6%A9%9F%E7%B3%BB-%E5%B0%88%E9%95%B7%E8%AA%B2%E7%A8%8B(114_07%E5%85%AC%E5%91%8A%EF%BC%8C113-2-4).pdf",
+      "offeringUnit": "電機工程學系",
+      "eligibilityNote": "歷年學業成績總平均八十分以上，或學業成績累計名次在該系（學位學程）該班級前百分之十以內（教務處列表頁，電機系四組共同資格）。",
+      "status": "verified",
+      "applicableTo": "113學年度（含）以後申請之學生",
+      "transcriptionMethod": "visual-transcription-of-official-scanned-pdf",
+      "categories": [
+        {
+          "id": "required",
+          "name": "必修",
+          "minCredits": 18,
+          "minCourses": 6
+        },
+        {
+          "id": "elective",
+          "name": "選修",
+          "minCredits": 12,
+          "minCourses": 4,
+          "note": "以下10門至少選4門。"
+        }
+      ],
+      "courses": [
+        {
+          "id": "cross-domain-39-c01",
+          "name": "工程數學一",
+          "credits": 3,
+          "category": "required",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-39-c02",
+          "name": "工程數學二",
+          "credits": 3,
+          "category": "required",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-39-c03",
+          "name": "信號與系統",
+          "credits": 3,
+          "category": "required",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-39-c04",
+          "name": "電機機械",
+          "credits": 3,
+          "category": "required",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-39-c05",
+          "name": "自動控制",
+          "credits": 3,
+          "category": "required",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-39-c06",
+          "name": "現代控制",
+          "credits": 3,
+          "category": "required",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-39-c07",
+          "name": "電子學一",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-39-c08",
+          "name": "電子學二",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-39-c09",
+          "name": "電路學一",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-39-c10",
+          "name": "電路學二",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-39-c11",
+          "name": "電磁學一",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-39-c12",
+          "name": "電磁學二",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-39-c13",
+          "name": "工程數學三",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-39-c14",
+          "name": "工程數學四",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-39-c15",
+          "name": "電力電子",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-39-c16",
+          "name": "數位訊號處理",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        }
+      ]
+    },
+    {
+      "id": "cross-domain-40",
+      "name": "電機工程學系半導體組",
+      "requiredCredits": 30,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/36_%E9%9B%BB%E6%A9%9F%E7%B3%BB-%E5%B0%88%E9%95%B7%E8%AA%B2%E7%A8%8B(114_07%E5%85%AC%E5%91%8A%EF%BC%8C113-2-4).pdf",
+      "offeringUnit": "電機工程學系",
+      "eligibilityNote": "歷年學業成績總平均八十分以上，或學業成績累計名次在該系（學位學程）該班級前百分之十以內（教務處列表頁，電機系四組共同資格）。",
+      "status": "verified",
+      "applicableTo": "113學年度（含）以後申請之學生",
+      "transcriptionMethod": "visual-transcription-of-official-scanned-pdf",
+      "categories": [
+        {
+          "id": "required",
+          "name": "必修",
+          "minCredits": 6,
+          "minCourses": 2
+        },
+        {
+          "id": "elective",
+          "name": "選修",
+          "minCredits": 24,
+          "minCourses": 8,
+          "note": "以下13門至少選8門。"
+        }
+      ],
+      "courses": [
+        {
+          "id": "cross-domain-40-c01",
+          "name": "普通物理學",
+          "credits": 3,
+          "category": "required",
+          "offeringUnit": "物理學系"
+        },
+        {
+          "id": "cross-domain-40-c02",
+          "name": "電子學一",
+          "credits": 3,
+          "category": "required",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-40-c03",
+          "name": "電子學二",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-40-c04",
+          "name": "近代物理(一)",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-40-c05",
+          "name": "半導體工程",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-40-c06",
+          "name": "固態工程",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-40-c07",
+          "name": "固態物理導論",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-40-c08",
+          "name": "半導體元件",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-40-c09",
+          "name": "固態電子元件",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-40-c10",
+          "name": "光電工程導論",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-40-c11",
+          "name": "光電元件",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-40-c12",
+          "name": "平面顯示器概論",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-40-c13",
+          "name": "電子材料",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-40-c14",
+          "name": "工程數學一",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        },
+        {
+          "id": "cross-domain-40-c15",
+          "name": "電路學一",
+          "credits": 3,
+          "category": "elective",
+          "offeringUnit": "電機工程學系"
+        }
+      ]
+    },
+    {
+      "id": "cross-domain-41",
+      "name": "資訊工程學系",
+      "requiredCredits": 30,
+      "sourceUrl": "https://oaa.nchu.edu.tw/upfile/editor/files/1151%E8%B3%87%E8%A8%8A%E5%B7%A5%E7%A8%8B%E5%AD%B8%E7%B3%BBB%E8%A1%A8.pdf",
+      "offeringUnit": "資訊工程學系",
+      "status": "pending-verification",
+      "categories": [],
+      "courses": [],
+      "pendingNote": "官方科目表PDF為掃描檔（無文字層），本環境無OCR工具（tesseract／ocrmypdf未安裝），未逐門轉錄以免誤植；名稱與學分門檻已對教務處列表頁核實，課程明細請見sourceUrl官方PDF，待人工／OCR核實後補入。"
+    }
+  ]
+}

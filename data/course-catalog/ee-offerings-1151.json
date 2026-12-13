@@ -1,0 +1,1736 @@
+{
+  "schemaVersion": "1.0",
+  "datasetId": "ee-offerings-1151",
+  "department": "電機工程學系",
+  "program": "學士班",
+  "programCode": "U64A",
+  "term": "115-1",
+  "academicYear": 115,
+  "semester": 1,
+  "verifiedAt": "2026-12-13",
+  "verificationScope": "僅查證115學年度第1學期電機系學士班（U64A）實際開課之課程名稱、年級、必選別與學分，共46個開課／分班項目；未查證課號、教師、時間、教室、名額與選課限制，故不列入本檔。",
+  "statusLegend": {
+    "verified-offering": "開課事實已於 verifiedAt 查證；僅代表該學期有此開課項目，不代表畢業學分已認列。",
+    "pending-verification": "畢業採計（creditRecognitionStatus）待核實：尚未取得課號級對應與適用入學年度正式依據，不得自動計入系必修55、系選修27、畢業專題或五大學程。",
+    "ee-required-candidate": "必修開課項目之候選類別；對應目標候選為 requirements 的 ee-required，但 plans 刻意不直接使用 ee-required，避免前端誤判已認列。",
+    "ee-elective-candidate": "選修開課項目之候選類別；對應目標候選為 requirements 的 ee-elective，但 plans 刻意不直接使用 ee-elective，避免前端誤判已認列。",
+    "project-candidate": "專題（二）候選類別；其學分歸入必修、選修或獨立畢業專題門檻，待系辦確認，不重複加總。"
+  },
+  "candidateCategories": [
+    {
+      "id": "ee-required-candidate",
+      "name": "電機系專業必修（候選，未認列）",
+      "candidateRequirementId": "ee-required",
+      "recognition": "pending-verification"
+    },
+    {
+      "id": "ee-elective-candidate",
+      "name": "電機系專業選修（候選，未認列）",
+      "candidateRequirementId": "ee-elective",
+      "recognition": "pending-verification"
+    },
+    {
+      "id": "project-candidate",
+      "name": "畢業專題（候選，未認列）",
+      "candidateRequirementId": "project",
+      "recognition": "pending-verification"
+    }
+  ],
+  "sources": [
+    {
+      "id": "nchu-course-query-home",
+      "title": "中興大學課程查詢系統（公開入口）",
+      "url": "https://onepiece.nchu.edu.tw/cofsys/plsql/crseqry_home",
+      "type": "official-live-course-query",
+      "note": "115-1開課查證之官方公開入口；實際開課、課號與選課限制以查詢當下系統資料為準。"
+    },
+    {
+      "id": "nchu-course-query-department-current",
+      "title": "中興大學課程查詢－系所當學期",
+      "url": "https://onepiece.nchu.edu.tw/cofsys/plsql/crseqry_home_now",
+      "type": "official-current-department-course-query",
+      "note": "可依學年期、學制、系所與年級篩選當學期開課。"
+    },
+    {
+      "id": "ee-curriculum-map",
+      "title": "電機系學士班課程規劃",
+      "url": "https://www.ee.nchu.edu.tw/wb_introduce01.asp?cno=7&url=22",
+      "type": "official-curriculum-map",
+      "note": "課程規劃參考；不等同115入學畢業條件或單一學期開課保證。"
+    },
+    {
+      "id": "ee-graduation-114",
+      "title": "電機系學士班學生畢業條件明細表（114學年度起入學適用）",
+      "url": "https://www.ee.nchu.edu.tw/Pic/DocRegulation/17466153950240%281%29.pdf",
+      "type": "official-regulation",
+      "note": "僅供候選類別對照（系必修55、系選修27等）；115入學適用性待系辦確認，不得據此宣稱本檔課程已認列。"
+    }
+  ],
+  "limitations": [
+    "單學期開課清單不等於畢業規定：本檔只證明115-1有此46個開課／分班項目，不證明任一門課可計入系必修55、系選修27、畢業專題、五大學程或畢業總學分128。",
+    "115學年度入學適用性待電機系系辦確認；現有畢業條件明細表為114學年度起入學版本，115版本尚未確認前不得自動套用。",
+    "採計待核實：依 data/course-catalog/ee-course-mapping.json 原則，只有具備適用入學年度正式課程表、系所公告或核准紀錄的課號級對應才能標記 mapping_verified；課名相似不得自動認列。本檔 courseNo 尚未查證（null），故全部 creditRecognitionStatus 為 pending-verification。",
+    "本檔課程名稱或學分與114課程地圖規劃項目不完全一致者（例如全年課程拆分、課名或學分差異），不得以名稱相近自行對應或拆分學分，須逐筆以課號與正式課程表核對。",
+    "四年級專題（二）17筆為依指導教師分班之分班項目，非17門不同課程；本檔不列教師名單，sectionIndex 僅為本資料檔序號、非官方班別或課號。學分加總時只能計一班2學分。",
+    "未查證欄位不填寫：課號、授課教師、上課時間、教室、名額、外系名額、先修條件與選課限制均未列入；使用前須至官方課程查詢系統確認當期資料。",
+    "開課資料可能異動；verifiedAt 之後的新增、停開、學分或必選別變更，不在本檔保證範圍內。"
+  ],
+  "summary": {
+    "totalEntries": 46,
+    "catalogCreditsAllEntries": 98,
+    "catalogCreditsNote": "98學分含專題（二）17個分班項目各2學分（34學分）；個人僅修一班時，本清單可選學分上限為66學分（其餘29門合計64學分＋專題一班2學分），且仍受選課資格與修課上限限制。",
+    "selectableCreditsCountingOneProjectSection": 66,
+    "byGradeLevel": {
+      "1": {
+        "entries": 6,
+        "catalogCredits": 13
+      },
+      "2": {
+        "entries": 8,
+        "catalogCredits": 20
+      },
+      "3": {
+        "entries": 15,
+        "catalogCredits": 31
+      },
+      "4": {
+        "entries": 17,
+        "catalogCredits": 34
+      }
+    },
+    "byRequirement": {
+      "必修": {
+        "entries": 20,
+        "catalogCredits": 47
+      },
+      "選修": {
+        "entries": 26,
+        "catalogCredits": 51
+      }
+    },
+    "projectSections": {
+      "entries": 17,
+      "creditsEach": 2,
+      "catalogCredits": 34,
+      "countedOnceCredits": 2
+    }
+  },
+  "courses": [
+    {
+      "id": "ee1151-g1-01",
+      "name": "微積分",
+      "credits": 3,
+      "requirement": "必修",
+      "requiredType": "必修",
+      "gradeLevel": 1,
+      "offeringPeriod": "大一上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系一年級必修",
+      "plans": [
+        "ee-required-candidate"
+      ],
+      "categories": [
+        "ee-required-candidate"
+      ],
+      "tags": [],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實"
+    },
+    {
+      "id": "ee1151-g1-02",
+      "name": "普通物理學",
+      "credits": 3,
+      "requirement": "必修",
+      "requiredType": "必修",
+      "gradeLevel": 1,
+      "offeringPeriod": "大一上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系一年級必修",
+      "plans": [
+        "ee-required-candidate"
+      ],
+      "categories": [
+        "ee-required-candidate"
+      ],
+      "tags": [],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實"
+    },
+    {
+      "id": "ee1151-g1-03",
+      "name": "普通物理學實驗",
+      "credits": 1,
+      "requirement": "必修",
+      "requiredType": "必修",
+      "gradeLevel": 1,
+      "offeringPeriod": "大一上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系一年級必修",
+      "plans": [
+        "ee-required-candidate"
+      ],
+      "categories": [
+        "ee-required-candidate"
+      ],
+      "tags": [
+        "實驗／實習課程"
+      ],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實"
+    },
+    {
+      "id": "ee1151-g1-04",
+      "name": "計算機概論",
+      "credits": 2,
+      "requirement": "必修",
+      "requiredType": "必修",
+      "gradeLevel": 1,
+      "offeringPeriod": "大一上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系一年級必修",
+      "plans": [
+        "ee-required-candidate"
+      ],
+      "categories": [
+        "ee-required-candidate"
+      ],
+      "tags": [],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實"
+    },
+    {
+      "id": "ee1151-g1-05",
+      "name": "程式設計",
+      "credits": 3,
+      "requirement": "必修",
+      "requiredType": "必修",
+      "gradeLevel": 1,
+      "offeringPeriod": "大一上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系一年級必修",
+      "plans": [
+        "ee-required-candidate"
+      ],
+      "categories": [
+        "ee-required-candidate"
+      ],
+      "tags": [],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實"
+    },
+    {
+      "id": "ee1151-g1-06",
+      "name": "工程倫理",
+      "credits": 1,
+      "requirement": "必修",
+      "requiredType": "必修",
+      "gradeLevel": 1,
+      "offeringPeriod": "大一上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系一年級必修",
+      "plans": [
+        "ee-required-candidate"
+      ],
+      "categories": [
+        "ee-required-candidate"
+      ],
+      "tags": [],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實"
+    },
+    {
+      "id": "ee1151-g2-01",
+      "name": "硬體描述語言與實習",
+      "credits": 2,
+      "requirement": "必修",
+      "requiredType": "必修",
+      "gradeLevel": 2,
+      "offeringPeriod": "大二上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系二年級必修",
+      "plans": [
+        "ee-required-candidate"
+      ],
+      "categories": [
+        "ee-required-candidate"
+      ],
+      "tags": [
+        "實驗／實習課程"
+      ],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實"
+    },
+    {
+      "id": "ee1151-g2-02",
+      "name": "資料結構",
+      "credits": 3,
+      "requirement": "必修",
+      "requiredType": "必修",
+      "gradeLevel": 2,
+      "offeringPeriod": "大二上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系二年級必修",
+      "plans": [
+        "ee-required-candidate"
+      ],
+      "categories": [
+        "ee-required-candidate"
+      ],
+      "tags": [],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實"
+    },
+    {
+      "id": "ee1151-g2-03",
+      "name": "工程數學（二）",
+      "credits": 3,
+      "requirement": "必修",
+      "requiredType": "必修",
+      "gradeLevel": 2,
+      "offeringPeriod": "大二上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系二年級必修",
+      "plans": [
+        "ee-required-candidate"
+      ],
+      "categories": [
+        "ee-required-candidate"
+      ],
+      "tags": [],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實"
+    },
+    {
+      "id": "ee1151-g2-04",
+      "name": "工程數學（三）",
+      "credits": 3,
+      "requirement": "必修",
+      "requiredType": "必修",
+      "gradeLevel": 2,
+      "offeringPeriod": "大二上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系二年級必修",
+      "plans": [
+        "ee-required-candidate"
+      ],
+      "categories": [
+        "ee-required-candidate"
+      ],
+      "tags": [],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實"
+    },
+    {
+      "id": "ee1151-g2-05",
+      "name": "電路學（一）",
+      "credits": 3,
+      "requirement": "必修",
+      "requiredType": "必修",
+      "gradeLevel": 2,
+      "offeringPeriod": "大二上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系二年級必修",
+      "plans": [
+        "ee-required-candidate"
+      ],
+      "categories": [
+        "ee-required-candidate"
+      ],
+      "tags": [],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實"
+    },
+    {
+      "id": "ee1151-g2-06",
+      "name": "電子學（一）",
+      "credits": 3,
+      "requirement": "必修",
+      "requiredType": "必修",
+      "gradeLevel": 2,
+      "offeringPeriod": "大二上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系二年級必修",
+      "plans": [
+        "ee-required-candidate"
+      ],
+      "categories": [
+        "ee-required-candidate"
+      ],
+      "tags": [],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實"
+    },
+    {
+      "id": "ee1151-g2-07",
+      "name": "電工實驗（一）",
+      "credits": 1,
+      "requirement": "必修",
+      "requiredType": "必修",
+      "gradeLevel": 2,
+      "offeringPeriod": "大二上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系二年級必修",
+      "plans": [
+        "ee-required-candidate"
+      ],
+      "categories": [
+        "ee-required-candidate"
+      ],
+      "tags": [
+        "實驗／實習課程"
+      ],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實"
+    },
+    {
+      "id": "ee1151-g2-08",
+      "name": "半導體元件",
+      "credits": 2,
+      "requirement": "必修",
+      "requiredType": "必修",
+      "gradeLevel": 2,
+      "offeringPeriod": "大二上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系二年級必修",
+      "plans": [
+        "ee-required-candidate"
+      ],
+      "categories": [
+        "ee-required-candidate"
+      ],
+      "tags": [],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實"
+    },
+    {
+      "id": "ee1151-g3-01",
+      "name": "微處理機實驗",
+      "credits": 1,
+      "requirement": "必修",
+      "requiredType": "必修",
+      "gradeLevel": 3,
+      "offeringPeriod": "大三上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系三年級必修",
+      "plans": [
+        "ee-required-candidate"
+      ],
+      "categories": [
+        "ee-required-candidate"
+      ],
+      "tags": [
+        "實驗／實習課程"
+      ],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實"
+    },
+    {
+      "id": "ee1151-g3-02",
+      "name": "通訊原理",
+      "credits": 3,
+      "requirement": "必修",
+      "requiredType": "必修",
+      "gradeLevel": 3,
+      "offeringPeriod": "大三上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系三年級必修",
+      "plans": [
+        "ee-required-candidate"
+      ],
+      "categories": [
+        "ee-required-candidate"
+      ],
+      "tags": [],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實"
+    },
+    {
+      "id": "ee1151-g3-03",
+      "name": "計算機組織",
+      "credits": 3,
+      "requirement": "必修",
+      "requiredType": "必修",
+      "gradeLevel": 3,
+      "offeringPeriod": "大三上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系三年級必修",
+      "plans": [
+        "ee-required-candidate"
+      ],
+      "categories": [
+        "ee-required-candidate"
+      ],
+      "tags": [],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實"
+    },
+    {
+      "id": "ee1151-g3-04",
+      "name": "電磁學（一）",
+      "credits": 3,
+      "requirement": "必修",
+      "requiredType": "必修",
+      "gradeLevel": 3,
+      "offeringPeriod": "大三上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系三年級必修",
+      "plans": [
+        "ee-required-candidate"
+      ],
+      "categories": [
+        "ee-required-candidate"
+      ],
+      "tags": [],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實"
+    },
+    {
+      "id": "ee1151-g3-05",
+      "name": "自動控制",
+      "credits": 3,
+      "requirement": "必修",
+      "requiredType": "必修",
+      "gradeLevel": 3,
+      "offeringPeriod": "大三上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系三年級必修",
+      "plans": [
+        "ee-required-candidate"
+      ],
+      "categories": [
+        "ee-required-candidate"
+      ],
+      "tags": [],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實"
+    },
+    {
+      "id": "ee1151-g3-06",
+      "name": "電工實驗（三）",
+      "credits": 1,
+      "requirement": "必修",
+      "requiredType": "必修",
+      "gradeLevel": 3,
+      "offeringPeriod": "大三上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系三年級必修",
+      "plans": [
+        "ee-required-candidate"
+      ],
+      "categories": [
+        "ee-required-candidate"
+      ],
+      "tags": [
+        "實驗／實習課程"
+      ],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實"
+    },
+    {
+      "id": "ee1151-g3-07",
+      "name": "平面顯示器原理",
+      "credits": 3,
+      "requirement": "選修",
+      "requiredType": "選修",
+      "gradeLevel": 3,
+      "offeringPeriod": "大三上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系三年級選修",
+      "plans": [
+        "ee-elective-candidate"
+      ],
+      "categories": [
+        "ee-elective-candidate"
+      ],
+      "tags": [],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實"
+    },
+    {
+      "id": "ee1151-g3-08",
+      "name": "超大型積體電路設計導論",
+      "credits": 3,
+      "requirement": "選修",
+      "requiredType": "選修",
+      "gradeLevel": 3,
+      "offeringPeriod": "大三上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系三年級選修",
+      "plans": [
+        "ee-elective-candidate"
+      ],
+      "categories": [
+        "ee-elective-candidate"
+      ],
+      "tags": [],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實"
+    },
+    {
+      "id": "ee1151-g3-09",
+      "name": "類比積體電路設計",
+      "credits": 3,
+      "requirement": "選修",
+      "requiredType": "選修",
+      "gradeLevel": 3,
+      "offeringPeriod": "大三上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系三年級選修",
+      "plans": [
+        "ee-elective-candidate"
+      ],
+      "categories": [
+        "ee-elective-candidate"
+      ],
+      "tags": [],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實"
+    },
+    {
+      "id": "ee1151-g3-10",
+      "name": "基本通訊實驗",
+      "credits": 1,
+      "requirement": "選修",
+      "requiredType": "選修",
+      "gradeLevel": 3,
+      "offeringPeriod": "大三上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系三年級選修",
+      "plans": [
+        "ee-elective-candidate"
+      ],
+      "categories": [
+        "ee-elective-candidate"
+      ],
+      "tags": [
+        "實驗／實習課程"
+      ],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實"
+    },
+    {
+      "id": "ee1151-g3-11",
+      "name": "自動控制實驗",
+      "credits": 1,
+      "requirement": "選修",
+      "requiredType": "選修",
+      "gradeLevel": 3,
+      "offeringPeriod": "大三上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系三年級選修",
+      "plans": [
+        "ee-elective-candidate"
+      ],
+      "categories": [
+        "ee-elective-candidate"
+      ],
+      "tags": [
+        "實驗／實習課程"
+      ],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實"
+    },
+    {
+      "id": "ee1151-g3-12",
+      "name": "微電子實驗",
+      "credits": 1,
+      "requirement": "選修",
+      "requiredType": "選修",
+      "gradeLevel": 3,
+      "offeringPeriod": "大三上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系三年級選修",
+      "plans": [
+        "ee-elective-candidate"
+      ],
+      "categories": [
+        "ee-elective-candidate"
+      ],
+      "tags": [
+        "實驗／實習課程"
+      ],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實"
+    },
+    {
+      "id": "ee1151-g3-13",
+      "name": "電機機械實驗",
+      "credits": 1,
+      "requirement": "選修",
+      "requiredType": "選修",
+      "gradeLevel": 3,
+      "offeringPeriod": "大三上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系三年級選修",
+      "plans": [
+        "ee-elective-candidate"
+      ],
+      "categories": [
+        "ee-elective-candidate"
+      ],
+      "tags": [
+        "實驗／實習課程"
+      ],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實"
+    },
+    {
+      "id": "ee1151-g3-14",
+      "name": "超大型積體電路實驗",
+      "credits": 1,
+      "requirement": "選修",
+      "requiredType": "選修",
+      "gradeLevel": 3,
+      "offeringPeriod": "大三上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系三年級選修",
+      "plans": [
+        "ee-elective-candidate"
+      ],
+      "categories": [
+        "ee-elective-candidate"
+      ],
+      "tags": [
+        "實驗／實習課程"
+      ],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實"
+    },
+    {
+      "id": "ee1151-g3-15",
+      "name": "作業系統",
+      "credits": 3,
+      "requirement": "選修",
+      "requiredType": "選修",
+      "gradeLevel": 3,
+      "offeringPeriod": "大三上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系三年級選修",
+      "plans": [
+        "ee-elective-candidate"
+      ],
+      "categories": [
+        "ee-elective-candidate"
+      ],
+      "tags": [],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實"
+    },
+    {
+      "id": "ee1151-g4-01",
+      "name": "專題（二）",
+      "credits": 2,
+      "requirement": "選修",
+      "requiredType": "選修",
+      "gradeLevel": 4,
+      "offeringPeriod": "大四上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系四年級選修",
+      "plans": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "categories": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "tags": [
+        "畢業專題候選"
+      ],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實",
+      "sectionIndex": 1,
+      "sectionCount": 17,
+      "section": "分班項目 01／17（本資料檔序號，非官方班別或課號）",
+      "displayName": "專題（二）· 分班項目 01／17",
+      "selectableNote": "專題（二）依指導教師分班，共17個分班項目；本資料檔不列教師名單。學生原則上僅修習其中一班（2學分），不得將17班學分加總。",
+      "creditNote": "17個分班項目各2學分；目錄加總34學分僅為分班項目總和，非個人可修學分。"
+    },
+    {
+      "id": "ee1151-g4-02",
+      "name": "專題（二）",
+      "credits": 2,
+      "requirement": "選修",
+      "requiredType": "選修",
+      "gradeLevel": 4,
+      "offeringPeriod": "大四上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系四年級選修",
+      "plans": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "categories": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "tags": [
+        "畢業專題候選"
+      ],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實",
+      "sectionIndex": 2,
+      "sectionCount": 17,
+      "section": "分班項目 02／17（本資料檔序號，非官方班別或課號）",
+      "displayName": "專題（二）· 分班項目 02／17",
+      "selectableNote": "專題（二）依指導教師分班，共17個分班項目；本資料檔不列教師名單。學生原則上僅修習其中一班（2學分），不得將17班學分加總。",
+      "creditNote": "17個分班項目各2學分；目錄加總34學分僅為分班項目總和，非個人可修學分。"
+    },
+    {
+      "id": "ee1151-g4-03",
+      "name": "專題（二）",
+      "credits": 2,
+      "requirement": "選修",
+      "requiredType": "選修",
+      "gradeLevel": 4,
+      "offeringPeriod": "大四上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系四年級選修",
+      "plans": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "categories": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "tags": [
+        "畢業專題候選"
+      ],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實",
+      "sectionIndex": 3,
+      "sectionCount": 17,
+      "section": "分班項目 03／17（本資料檔序號，非官方班別或課號）",
+      "displayName": "專題（二）· 分班項目 03／17",
+      "selectableNote": "專題（二）依指導教師分班，共17個分班項目；本資料檔不列教師名單。學生原則上僅修習其中一班（2學分），不得將17班學分加總。",
+      "creditNote": "17個分班項目各2學分；目錄加總34學分僅為分班項目總和，非個人可修學分。"
+    },
+    {
+      "id": "ee1151-g4-04",
+      "name": "專題（二）",
+      "credits": 2,
+      "requirement": "選修",
+      "requiredType": "選修",
+      "gradeLevel": 4,
+      "offeringPeriod": "大四上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系四年級選修",
+      "plans": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "categories": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "tags": [
+        "畢業專題候選"
+      ],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實",
+      "sectionIndex": 4,
+      "sectionCount": 17,
+      "section": "分班項目 04／17（本資料檔序號，非官方班別或課號）",
+      "displayName": "專題（二）· 分班項目 04／17",
+      "selectableNote": "專題（二）依指導教師分班，共17個分班項目；本資料檔不列教師名單。學生原則上僅修習其中一班（2學分），不得將17班學分加總。",
+      "creditNote": "17個分班項目各2學分；目錄加總34學分僅為分班項目總和，非個人可修學分。"
+    },
+    {
+      "id": "ee1151-g4-05",
+      "name": "專題（二）",
+      "credits": 2,
+      "requirement": "選修",
+      "requiredType": "選修",
+      "gradeLevel": 4,
+      "offeringPeriod": "大四上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系四年級選修",
+      "plans": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "categories": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "tags": [
+        "畢業專題候選"
+      ],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實",
+      "sectionIndex": 5,
+      "sectionCount": 17,
+      "section": "分班項目 05／17（本資料檔序號，非官方班別或課號）",
+      "displayName": "專題（二）· 分班項目 05／17",
+      "selectableNote": "專題（二）依指導教師分班，共17個分班項目；本資料檔不列教師名單。學生原則上僅修習其中一班（2學分），不得將17班學分加總。",
+      "creditNote": "17個分班項目各2學分；目錄加總34學分僅為分班項目總和，非個人可修學分。"
+    },
+    {
+      "id": "ee1151-g4-06",
+      "name": "專題（二）",
+      "credits": 2,
+      "requirement": "選修",
+      "requiredType": "選修",
+      "gradeLevel": 4,
+      "offeringPeriod": "大四上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系四年級選修",
+      "plans": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "categories": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "tags": [
+        "畢業專題候選"
+      ],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實",
+      "sectionIndex": 6,
+      "sectionCount": 17,
+      "section": "分班項目 06／17（本資料檔序號，非官方班別或課號）",
+      "displayName": "專題（二）· 分班項目 06／17",
+      "selectableNote": "專題（二）依指導教師分班，共17個分班項目；本資料檔不列教師名單。學生原則上僅修習其中一班（2學分），不得將17班學分加總。",
+      "creditNote": "17個分班項目各2學分；目錄加總34學分僅為分班項目總和，非個人可修學分。"
+    },
+    {
+      "id": "ee1151-g4-07",
+      "name": "專題（二）",
+      "credits": 2,
+      "requirement": "選修",
+      "requiredType": "選修",
+      "gradeLevel": 4,
+      "offeringPeriod": "大四上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系四年級選修",
+      "plans": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "categories": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "tags": [
+        "畢業專題候選"
+      ],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實",
+      "sectionIndex": 7,
+      "sectionCount": 17,
+      "section": "分班項目 07／17（本資料檔序號，非官方班別或課號）",
+      "displayName": "專題（二）· 分班項目 07／17",
+      "selectableNote": "專題（二）依指導教師分班，共17個分班項目；本資料檔不列教師名單。學生原則上僅修習其中一班（2學分），不得將17班學分加總。",
+      "creditNote": "17個分班項目各2學分；目錄加總34學分僅為分班項目總和，非個人可修學分。"
+    },
+    {
+      "id": "ee1151-g4-08",
+      "name": "專題（二）",
+      "credits": 2,
+      "requirement": "選修",
+      "requiredType": "選修",
+      "gradeLevel": 4,
+      "offeringPeriod": "大四上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系四年級選修",
+      "plans": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "categories": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "tags": [
+        "畢業專題候選"
+      ],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實",
+      "sectionIndex": 8,
+      "sectionCount": 17,
+      "section": "分班項目 08／17（本資料檔序號，非官方班別或課號）",
+      "displayName": "專題（二）· 分班項目 08／17",
+      "selectableNote": "專題（二）依指導教師分班，共17個分班項目；本資料檔不列教師名單。學生原則上僅修習其中一班（2學分），不得將17班學分加總。",
+      "creditNote": "17個分班項目各2學分；目錄加總34學分僅為分班項目總和，非個人可修學分。"
+    },
+    {
+      "id": "ee1151-g4-09",
+      "name": "專題（二）",
+      "credits": 2,
+      "requirement": "選修",
+      "requiredType": "選修",
+      "gradeLevel": 4,
+      "offeringPeriod": "大四上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系四年級選修",
+      "plans": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "categories": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "tags": [
+        "畢業專題候選"
+      ],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實",
+      "sectionIndex": 9,
+      "sectionCount": 17,
+      "section": "分班項目 09／17（本資料檔序號，非官方班別或課號）",
+      "displayName": "專題（二）· 分班項目 09／17",
+      "selectableNote": "專題（二）依指導教師分班，共17個分班項目；本資料檔不列教師名單。學生原則上僅修習其中一班（2學分），不得將17班學分加總。",
+      "creditNote": "17個分班項目各2學分；目錄加總34學分僅為分班項目總和，非個人可修學分。"
+    },
+    {
+      "id": "ee1151-g4-10",
+      "name": "專題（二）",
+      "credits": 2,
+      "requirement": "選修",
+      "requiredType": "選修",
+      "gradeLevel": 4,
+      "offeringPeriod": "大四上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系四年級選修",
+      "plans": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "categories": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "tags": [
+        "畢業專題候選"
+      ],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實",
+      "sectionIndex": 10,
+      "sectionCount": 17,
+      "section": "分班項目 10／17（本資料檔序號，非官方班別或課號）",
+      "displayName": "專題（二）· 分班項目 10／17",
+      "selectableNote": "專題（二）依指導教師分班，共17個分班項目；本資料檔不列教師名單。學生原則上僅修習其中一班（2學分），不得將17班學分加總。",
+      "creditNote": "17個分班項目各2學分；目錄加總34學分僅為分班項目總和，非個人可修學分。"
+    },
+    {
+      "id": "ee1151-g4-11",
+      "name": "專題（二）",
+      "credits": 2,
+      "requirement": "選修",
+      "requiredType": "選修",
+      "gradeLevel": 4,
+      "offeringPeriod": "大四上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系四年級選修",
+      "plans": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "categories": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "tags": [
+        "畢業專題候選"
+      ],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實",
+      "sectionIndex": 11,
+      "sectionCount": 17,
+      "section": "分班項目 11／17（本資料檔序號，非官方班別或課號）",
+      "displayName": "專題（二）· 分班項目 11／17",
+      "selectableNote": "專題（二）依指導教師分班，共17個分班項目；本資料檔不列教師名單。學生原則上僅修習其中一班（2學分），不得將17班學分加總。",
+      "creditNote": "17個分班項目各2學分；目錄加總34學分僅為分班項目總和，非個人可修學分。"
+    },
+    {
+      "id": "ee1151-g4-12",
+      "name": "專題（二）",
+      "credits": 2,
+      "requirement": "選修",
+      "requiredType": "選修",
+      "gradeLevel": 4,
+      "offeringPeriod": "大四上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系四年級選修",
+      "plans": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "categories": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "tags": [
+        "畢業專題候選"
+      ],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實",
+      "sectionIndex": 12,
+      "sectionCount": 17,
+      "section": "分班項目 12／17（本資料檔序號，非官方班別或課號）",
+      "displayName": "專題（二）· 分班項目 12／17",
+      "selectableNote": "專題（二）依指導教師分班，共17個分班項目；本資料檔不列教師名單。學生原則上僅修習其中一班（2學分），不得將17班學分加總。",
+      "creditNote": "17個分班項目各2學分；目錄加總34學分僅為分班項目總和，非個人可修學分。"
+    },
+    {
+      "id": "ee1151-g4-13",
+      "name": "專題（二）",
+      "credits": 2,
+      "requirement": "選修",
+      "requiredType": "選修",
+      "gradeLevel": 4,
+      "offeringPeriod": "大四上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系四年級選修",
+      "plans": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "categories": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "tags": [
+        "畢業專題候選"
+      ],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實",
+      "sectionIndex": 13,
+      "sectionCount": 17,
+      "section": "分班項目 13／17（本資料檔序號，非官方班別或課號）",
+      "displayName": "專題（二）· 分班項目 13／17",
+      "selectableNote": "專題（二）依指導教師分班，共17個分班項目；本資料檔不列教師名單。學生原則上僅修習其中一班（2學分），不得將17班學分加總。",
+      "creditNote": "17個分班項目各2學分；目錄加總34學分僅為分班項目總和，非個人可修學分。"
+    },
+    {
+      "id": "ee1151-g4-14",
+      "name": "專題（二）",
+      "credits": 2,
+      "requirement": "選修",
+      "requiredType": "選修",
+      "gradeLevel": 4,
+      "offeringPeriod": "大四上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系四年級選修",
+      "plans": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "categories": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "tags": [
+        "畢業專題候選"
+      ],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實",
+      "sectionIndex": 14,
+      "sectionCount": 17,
+      "section": "分班項目 14／17（本資料檔序號，非官方班別或課號）",
+      "displayName": "專題（二）· 分班項目 14／17",
+      "selectableNote": "專題（二）依指導教師分班，共17個分班項目；本資料檔不列教師名單。學生原則上僅修習其中一班（2學分），不得將17班學分加總。",
+      "creditNote": "17個分班項目各2學分；目錄加總34學分僅為分班項目總和，非個人可修學分。"
+    },
+    {
+      "id": "ee1151-g4-15",
+      "name": "專題（二）",
+      "credits": 2,
+      "requirement": "選修",
+      "requiredType": "選修",
+      "gradeLevel": 4,
+      "offeringPeriod": "大四上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系四年級選修",
+      "plans": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "categories": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "tags": [
+        "畢業專題候選"
+      ],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實",
+      "sectionIndex": 15,
+      "sectionCount": 17,
+      "section": "分班項目 15／17（本資料檔序號，非官方班別或課號）",
+      "displayName": "專題（二）· 分班項目 15／17",
+      "selectableNote": "專題（二）依指導教師分班，共17個分班項目；本資料檔不列教師名單。學生原則上僅修習其中一班（2學分），不得將17班學分加總。",
+      "creditNote": "17個分班項目各2學分；目錄加總34學分僅為分班項目總和，非個人可修學分。"
+    },
+    {
+      "id": "ee1151-g4-16",
+      "name": "專題（二）",
+      "credits": 2,
+      "requirement": "選修",
+      "requiredType": "選修",
+      "gradeLevel": 4,
+      "offeringPeriod": "大四上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系四年級選修",
+      "plans": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "categories": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "tags": [
+        "畢業專題候選"
+      ],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實",
+      "sectionIndex": 16,
+      "sectionCount": 17,
+      "section": "分班項目 16／17（本資料檔序號，非官方班別或課號）",
+      "displayName": "專題（二）· 分班項目 16／17",
+      "selectableNote": "專題（二）依指導教師分班，共17個分班項目；本資料檔不列教師名單。學生原則上僅修習其中一班（2學分），不得將17班學分加總。",
+      "creditNote": "17個分班項目各2學分；目錄加總34學分僅為分班項目總和，非個人可修學分。"
+    },
+    {
+      "id": "ee1151-g4-17",
+      "name": "專題（二）",
+      "credits": 2,
+      "requirement": "選修",
+      "requiredType": "選修",
+      "gradeLevel": 4,
+      "offeringPeriod": "大四上",
+      "group": "當期開課（官方匯入）",
+      "offeringGroup": "115-1 電機系四年級選修",
+      "plans": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "categories": [
+        "ee-elective-candidate",
+        "project-candidate"
+      ],
+      "tags": [
+        "畢業專題候選"
+      ],
+      "status": "verified-offering",
+      "creditRecognitionStatus": "pending-verification",
+      "term": "115-1",
+      "dept": "電機工程學系",
+      "department": "電機工程學系",
+      "category": "department",
+      "categoryLabel": "系所課程",
+      "courseNo": null,
+      "courseNoStatus": "pending-verification",
+      "courseUnit": "單學期開課項目",
+      "eligibility": "電機系學士班當期開課；選課資格、班級限制與外系名額依官方課程查詢系統當期資料確認",
+      "aliases": [],
+      "source": "115-1 電機系學士班（U64A）實際開課查證（2026-12-13）；畢業採計類別僅為候選，待核實",
+      "sectionIndex": 17,
+      "sectionCount": 17,
+      "section": "分班項目 17／17（本資料檔序號，非官方班別或課號）",
+      "displayName": "專題（二）· 分班項目 17／17",
+      "selectableNote": "專題（二）依指導教師分班，共17個分班項目；本資料檔不列教師名單。學生原則上僅修習其中一班（2學分），不得將17班學分加總。",
+      "creditNote": "17個分班項目各2學分；目錄加總34學分僅為分班項目總和，非個人可修學分。"
+    }
+  ]
+}
