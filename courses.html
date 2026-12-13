@@ -165,7 +165,7 @@ body.future-mode .course input{accent-color:var(--gold)}
 
 <section class="panel save-panel" aria-label="儲存與載入勾選">
 <h2>儲存你的勾選</h2>
-<p class="sub" style="margin-bottom:0">勾選會自動存在這個瀏覽器，下次打開自動還原已修／目前、未來想修、目標路徑和手動加的課（只存在你的裝置，不上傳）。換裝置或備份可用下載儲存檔／複製儲存碼。載入會取代目前勾選（可復原一次）。</p>
+<p class="sub" style="margin-bottom:0">勾選會自動存在這個瀏覽器，下次打開自動還原已修／目前、未來想修、目標路徑和手動加的課（只存在你的裝置，不上傳）。換裝置或備份可用下方「一鍵儲存到 GitHub」（私人 repo）、下載儲存檔或複製儲存碼。載入會取代目前勾選（可復原一次）。</p>
 <p class="count" id="saveCounts" aria-live="polite"></p>
 <div class="save-actions">
 <button class="btn" id="saveDownload" type="button">下載儲存檔</button>
@@ -179,6 +179,23 @@ body.future-mode .course input{accent-color:var(--gold)}
 <textarea class="save-code" id="saveCode" rows="3" placeholder="按「複製儲存碼」會產生在這裡；要還原就把之前存的儲存碼貼進來，再按下方載入。" spellcheck="false"></textarea></label>
 <div class="save-actions">
 <button class="btn secondary" id="saveLoadCode" type="button">用儲存碼載入</button>
+</div>
+<hr style="border:0;border-top:1px solid #ddd;margin:16px 0">
+<h3 style="margin:0 0 6px">一鍵儲存到 GitHub（私人 repo）</h3>
+<p class="sub" style="margin-bottom:8px">勾選只存到你的私人 repo <b>yuanting0117a/personal-life-os</b> 的 <code>data/course-selection.json</code>，不會進公開的課程地圖 repo。平常仍會自動存在這個瀏覽器；按下面按鈕才會上傳到 GitHub，換裝置時再按「從 GitHub 載入」。</p>
+<details style="margin-bottom:10px"><summary>第一次使用：建立 token（只需一次）</summary>
+<ol style="margin:8px 0 0;padding-left:22px;line-height:1.7">
+<li>到 GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token。</li>
+<li>Repository access 只選 <b>personal-life-os</b> 一個 repo。</li>
+<li>Permissions → Repository permissions → <b>Contents</b> 選 <b>Read and write</b>，其他不用開。</li>
+<li>產生後把 token 貼到下面欄位。token 只存在你這個瀏覽器的 localStorage，不會寫進網頁程式碼，也不會上傳到 GitHub 以外的地方。</li>
+</ol></details>
+<label class="f">GitHub token（貼一次，之後會記在這個瀏覽器）
+<input type="password" id="ghToken" autocomplete="off" spellcheck="false" placeholder="github_pat_..." style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box"></label>
+<div class="save-actions" style="margin-top:10px">
+<button class="btn" id="saveGithub" type="button">一鍵儲存到 GitHub</button>
+<button class="btn secondary" id="loadGithub" type="button">從 GitHub 載入</button>
+<button class="btn secondary" id="forgetGithubToken" type="button">忘記 token</button>
 </div>
 <p class="save-status" id="saveStatus" aria-live="polite"></p>
 </section>
@@ -278,7 +295,7 @@ body.future-mode .course input{accent-color:var(--gold)}
 <li><a href="https://oaa.nchu.edu.tw/zh-tw/unit-page-p.342/page-list.2147" target="_blank" rel="noopener">教務處跨域專長專區</a>：37 個目標依官方必修科目表（B 表）逐門收錄；<a href="https://oaa.nchu.edu.tw/zh-tw/unit-page-p.342/page-list.2162" target="_blank" rel="noopener">跨領域學分學程專區</a>：39 個學程依官方規劃表逐門收錄。官方掃描檔經轉錄校正，個別課名可能有誤差，正式認定以官方科目表為準。</li>
 <li>1151 電機系實際開課課程以「1151・年級必修／選修開課」標籤標示；開課必選修與畢業條件類別不同時，以畢業條件明細表類別計算（例如資料結構開課列必修、畢業條件算專業選修）。半導體元件、工程倫理等學分與明細表不同者，標籤旁有註記。</li>
 <li>同名課程合併為一門勾選；不同單位開設的同名課，認列資格（是否限本系／該系開設）以各單位規定與註冊組審核為準。院學士：<a href="https://ibpcanr.email.nchu.edu.tw/" target="_blank" rel="noopener">農資學院</a>、<a href="https://sites.google.com/email.nchu.edu.tw/ibpcs/首頁" target="_blank" rel="noopener">理學院</a>官方站；<a href="https://uibp.nchu.edu.tw/index.php" target="_blank" rel="noopener">校學士網站</a>。</li>
-<li>勾選會自動存在這個瀏覽器（localStorage），下次打開自動還原；清除瀏覽器資料或按「清除自動儲存」會回到全部空白。換裝置請用儲存檔／儲存碼備份。本頁為規劃試算，正式畢業認定以入學學年度畢業條件、申請核准與系辦／註冊組審核為準。查開課時間與教師：<a href="https://onepiece.nchu.edu.tw/cofsys/plsql/crseqry_home" target="_blank" rel="noopener">官方課程查詢系統</a>。</li>
+<li>勾選會自動存在這個瀏覽器（localStorage），下次打開自動還原；清除瀏覽器資料或按「清除自動儲存」會回到全部空白。換裝置請用「一鍵儲存到 GitHub」（存私人 repo）或儲存檔／儲存碼備份。本頁為規劃試算，正式畢業認定以入學學年度畢業條件、申請核准與系辦／註冊組審核為準。查開課時間與教師：<a href="https://onepiece.nchu.edu.tw/cofsys/plsql/crseqry_home" target="_blank" rel="noopener">官方課程查詢系統</a>。</li>
 </ul>
 </footer>
 </main>
@@ -794,6 +811,80 @@ if(typeof document!=='undefined'){(function(){
     update();
     try{localStorage.removeItem(LS_KEY);}catch(e){}
     saveStatus('已清除自動儲存，回到全部空白。下次勾選會重新自動儲存。');
+  });
+  /* ---- GitHub 私人 repo 一鍵儲存／載入 ---- */
+  var GH_TOKEN_KEY='nchu-course-map-github-token-v1';
+  var GH_API='https://api.github.com/repos/yuanting0117a/personal-life-os/contents/data/course-selection.json';
+  var ghTokenInput=document.getElementById('ghToken');
+  try{ghTokenInput.value=localStorage.getItem(GH_TOKEN_KEY)||'';}catch(e){}
+  function ghToken(){
+    var t=(ghTokenInput.value||'').trim();
+    if(t){try{localStorage.setItem(GH_TOKEN_KEY,t);}catch(e){}}
+    return t;
+  }
+  function ghHeaders(t){
+    return {'Accept':'application/vnd.github+json','Authorization':'Bearer '+t,'X-GitHub-Api-Version':'2022-11-28'};
+  }
+  function ghError(status){
+    if(status===401)return 'GitHub token 無效或已過期，請重新建立 token 後再貼一次。';
+    if(status===403)return 'GitHub 拒絕存取：請確認 token 只選 personal-life-os，且 Contents 權限是 Read and write（也可能是 API 次數限制，稍後再試）。';
+    if(status===404)return '找不到私人 repo 或檔案：請確認 token 的 Repository access 有選 personal-life-os。';
+    if(status===409||status===422)return 'GitHub 上的檔案剛被改過，版本衝突。請先按「從 GitHub 載入」確認內容，再重新儲存。';
+    return 'GitHub 回傳錯誤（HTTP '+status+'），請稍後再試。目前勾選沒有被改動。';
+  }
+  function ghBusy(busy){
+    document.getElementById('saveGithub').disabled=busy;
+    document.getElementById('loadGithub').disabled=busy;
+  }
+  function b64EncodeUtf8(text){return btoa(unescape(encodeURIComponent(text)));}
+  function b64DecodeUtf8(b64){
+    return decodeURIComponent(escape(atob(String(b64||'').replace(/\s/g,''))));
+  }
+  document.getElementById('forgetGithubToken').addEventListener('click',function(){
+    ghTokenInput.value='';
+    try{localStorage.removeItem(GH_TOKEN_KEY);}catch(e){}
+    saveStatus('已忘記這個瀏覽器裡的 GitHub token。GitHub 上已儲存的勾選不受影響。');
+  });
+  document.getElementById('saveGithub').addEventListener('click',function(){
+    var t=ghToken();
+    if(!t){saveStatus('請先貼上 GitHub token（建立方式見上方說明）。',true);ghTokenInput.focus();return;}
+    ghBusy(true);
+    saveStatus('正在儲存到 GitHub 私人 repo…');
+    fetch(GH_API,{headers:ghHeaders(t)}).then(function(r){
+      if(r.status===404)return null;
+      if(!r.ok)throw new Error(ghError(r.status));
+      return r.json();
+    }).then(function(existing){
+      var body={message:'Update course selection from course map',
+        content:b64EncodeUtf8(JSON.stringify(makeSnapshot(),null,2))};
+      if(existing&&existing.sha)body.sha=existing.sha;
+      return fetch(GH_API,{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},ghHeaders(t)),body:JSON.stringify(body)});
+    }).then(function(r){
+      if(!r.ok)throw new Error(ghError(r.status));
+      return r.json();
+    }).then(function(){
+      saveStatus('已儲存到 GitHub 私人 repo（personal-life-os/data/course-selection.json）：已修／目前 '+checked.size+' 門、未來想修 '+planned.size+' 門。');
+    }).catch(function(e){
+      saveStatus('儲存到 GitHub 失敗：'+(e&&e.message?e.message:'網路錯誤，請確認連線後再試。'),true);
+    }).then(function(){ghBusy(false);});
+  });
+  document.getElementById('loadGithub').addEventListener('click',function(){
+    var t=ghToken();
+    if(!t){saveStatus('請先貼上 GitHub token（建立方式見上方說明）。',true);ghTokenInput.focus();return;}
+    ghBusy(true);
+    saveStatus('正在從 GitHub 私人 repo 載入…');
+    fetch(GH_API,{headers:ghHeaders(t)}).then(function(r){
+      if(r.status===404)throw new Error('GitHub 私人 repo 裡還沒有儲存檔，請先按「一鍵儲存到 GitHub」。');
+      if(!r.ok)throw new Error(ghError(r.status));
+      return r.json();
+    }).then(function(file){
+      var snap;
+      try{snap=parseSnapshot(b64DecodeUtf8(file.content));}
+      catch(e){throw new Error('GitHub 上的檔案不是有效的課程地圖儲存格式，目前勾選沒有被改動。');}
+      loadSnapshot(snap,'從 GitHub');
+    }).catch(function(e){
+      saveStatus('從 GitHub 載入失敗：'+(e&&e.message?e.message:'網路錯誤，請確認連線後再試。'),true);
+    }).then(function(){ghBusy(false);});
   });
   /* progress rows */
   var catsEl=document.getElementById('cats');
