@@ -208,6 +208,7 @@ body.future-mode .course input{accent-color:var(--gold)}
 <h2>我已勾的課（已修／目前）</h2>
 <p class="sub" id="pickedEmpty">還沒勾任何課。從上面勾，或搜尋課名。點標籤可取消。</p>
 <div class="picked" id="picked"></div>
+<p><button class="btn" id="exportSummary" type="button">匯出摘要 JSON（給 Life OS 今日頁）</button> <span class="sub">只匯出你勾的課與路徑進度，下載到你的裝置，不會上傳。</span></p>
 <h2>未來想修（試算）</h2>
 <p class="sub" id="plannedEmpty">還沒加入未來課程。切到「未來想修」模式勾假設課程，或點上方推薦的「＋未來」。這些不算進目前進度，只用來試算。</p>
 <div class="picked" id="planned"></div>
@@ -931,6 +932,23 @@ if(typeof document!=='undefined'){(function(){
     renderMatch(r,rTrial,union);
     renderList();
   }
+
+  /* 整合階段 2：匯出學業摘要 JSON，給 personal-life-os 今日頁匯入。只下載、不上傳。 */
+  document.getElementById('exportSummary').addEventListener('click',function(){
+    var r=calc(checked);
+    var paths=computePaths(r,checked).filter(function(p){return p.pct>0||p.id==='basic';})
+      .sort(function(a,b){return (b.complete-a.complete)||(b.pct-a.pct);}).slice(0,5)
+      .map(function(p){return {name:p.def.name,type:p.def.type,percent:p.pct,complete:p.complete,
+        missing_text:p.missText,missing_credits:Math.max(0,(p.target||0)-(p.cr||0))};});
+    var summary={schema:'nchu-course-summary',version:1,exported_at:new Date().toISOString(),
+      total_credits:r.sums.total,total_required:128,selected_course_count:checked.size,
+      selected_courses:Array.from(checked).sort(function(a,b){return a-b;}).map(function(i){
+        return {name:DATA.courses[i][0],credits:(DATA.courses[i][2]&64)?0:DATA.courses[i][1]};}),
+      closest_paths:paths};
+    var blob=new Blob([JSON.stringify(summary,null,2)],{type:'application/json'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='nchu-course-summary.json';a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+  });
   update();
 })();}
 </script></body></html>
